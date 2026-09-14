@@ -20,14 +20,6 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: lazyPage(() => import("@/features/home")) },
-      {
-        path: "work",
-        element: lazyPage(() => import("@/features/work-index")),
-      },
-      {
-        path: "work/:slug",
-        element: lazyPage(() => import("@/features/case-study")),
-      },
       { path: "about", element: lazyPage(() => import("@/features/about")) },
       {
         path: "experience",

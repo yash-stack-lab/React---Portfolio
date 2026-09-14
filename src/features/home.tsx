@@ -2,7 +2,6 @@ import { NavLink } from "react-router";
 
 import { Button } from "@/ui/button";
 import { PageShell } from "@/layout/page-shell";
-import { ProjectCard } from "@/ui/project-card";
 import { Reveal } from "@/ui/reveal";
 import { SectionHeading } from "@/ui/section-heading";
 import { Seo } from "@/layout/seo";
@@ -11,7 +10,6 @@ import { SocialIcon } from "@/ui/icons";
 import { absoluteUrl } from "@/lib/meta";
 import { externalLinkProps } from "@/lib/links";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
 import { experiences } from "@/content/experience";
 import { experiments } from "@/content/lab";
 import { skills } from "@/content/skills";
@@ -37,10 +35,6 @@ const personJsonLd = {
 };
 
 export default function HomePage() {
-  const ordered = [...projects].sort(
-    (a, b) => (a.order ?? Infinity) - (b.order ?? Infinity),
-  );
-
   return (
     <>
       <Seo
@@ -71,11 +65,6 @@ export default function HomePage() {
                 <Reveal delay={260}>
                   <div className="flex flex-wrap gap-4 pt-4">
                     <Button asChild size="lg" variant="primary">
-                      <NavLink to="/work" prefetch="intent" viewTransition>
-                        See the work
-                      </NavLink>
-                    </Button>
-                    <Button asChild size="lg" variant="ghost">
                       <NavLink to="/contact" prefetch="intent" viewTransition>
                         Get in touch
                       </NavLink>
@@ -136,23 +125,6 @@ export default function HomePage() {
             </Reveal>
           </div>
         </section>
-
-        <Reveal>
-          <section className="py-24 sm:py-32">
-            <SectionHeading
-              eyebrow="Go further"
-              title="Selected work"
-              description="Three web applications, built end-to-end."
-            />
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {ordered.map((project, i) => (
-                <Reveal key={project.slug} delay={i * 70} className="h-full">
-                  <ProjectCard className="h-full" project={project} />
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        </Reveal>
 
         <Reveal>
           <section className="py-24 sm:py-32">

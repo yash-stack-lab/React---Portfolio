@@ -25,9 +25,9 @@ describe("a11y smoke", () => {
     const { container } = render(
       <MemoryRouter>
         <main>
-          <SectionHeading eyebrow="Work" title="Selected work" />
+          <SectionHeading eyebrow="About" title="About" />
           <p>
-            <Tag href="/work">All projects</Tag>
+            <Tag href="/about">About</Tag>
           </p>
           <Button variant="ghost">Contact</Button>
         </main>

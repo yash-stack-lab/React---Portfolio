@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
  * Button (§8) — two solid styles + one text style. Sentence case, never caps.
  * Minimum 44×44px touch target on every size.
  *
- * - `primary` — the ONLY filled call-to-action per view ("See the work").
+ * - `primary` — the ONLY filled call-to-action per view ("Get in touch").
  * - `ghost`   — secondary actions: transparent, hairline border.
  * - `link`    — inline text-link style: accent, underline grows on hover.
  *

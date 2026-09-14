@@ -24,7 +24,7 @@ export function Header() {
             to="/"
             className="font-display text-title text-ink-900 transition-colors ease-blueprint hover:text-ink-700"
           >
-            Yash Kashti
+            YK
           </NavLink>
           <Nav />
           <button

@@ -16,7 +16,7 @@ export function absoluteUrl(path: string): string {
 export interface DocumentMeta {
   title?: string;
   description?: string;
-  /** Site-root-relative path (e.g. "/work/herb-house"). Defaults to the current route. */
+  /** Site-root-relative path (e.g. "/about"). Defaults to the current route. */
   path?: string;
   type?: "website" | "article";
   /** Absolute image URL for OG/Twitter preview. Defaults to the site-wide og-image. */

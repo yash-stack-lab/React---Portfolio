@@ -1,6 +1,4 @@
-import { getProject } from "@/lib/projects";
 import { NAV_ITEMS } from "@/layout/nav-items";
-import { projects } from "@/content/projects";
 
 export interface Crumb {
   label: string;
@@ -26,9 +24,8 @@ const KNOWN_TOP_LEVEL = new Set<string>([
 /**
  * Build a breadcrumb trail from a pathname.
  *
- * Returns `[]` for the home route, unknown top-level routes, and unknown
- * project slugs (the case study's 404), so the `<Breadcrumb>` component can
- * opt out entirely on those pages.
+ * Returns `[]` for the home route and unknown top-level routes, so the
+ * `<Breadcrumb>` component can opt out entirely on those pages.
  */
 export function getBreadcrumbTrail(pathname: string): Crumb[] {
   const clean = pathname.replace(/\/+$/, "") || "/";
@@ -39,21 +36,6 @@ export function getBreadcrumbTrail(pathname: string): Crumb[] {
   if (!first || !KNOWN_TOP_LEVEL.has(first)) return [];
 
   const trail: Crumb[] = [{ label: "Home", href: "/" }];
-
-  if (first === "work") {
-    const slug = segments[1];
-    if (!slug) {
-      trail.push({ label: "Work", href: "/work" });
-      return trail;
-    }
-    const project = getProject(slug, projects);
-    if (!project) return [];
-    trail.push({ label: "Work", href: "/work" });
-    trail.push({
-      label: `${String(project.order ?? 0).padStart(3, "0")} · ${project.title}`,
-    });
-    return trail;
-  }
 
   trail.push({ label: NAV_LABELS[first] ?? EXTRA_LABELS[first] ?? first, href: `/${first}` });
 

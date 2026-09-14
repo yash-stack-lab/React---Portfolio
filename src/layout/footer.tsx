@@ -6,7 +6,6 @@ import { externalLinkProps } from "@/lib/links";
 import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { site, socials } from "@/content/site";
-import { projects } from "@/content/projects";
 
 const footerLinkClass =
   "inline-flex items-baseline gap-2 text-body-s text-paper-50 transition-colors ease-blueprint hover:text-accent-contrast dark:text-ink-1000";
@@ -17,7 +16,7 @@ export function Footer() {
   return (
     <footer className="border-t border-transparent bg-ink-900 text-paper-50 dark:border-hairline dark:bg-surface dark:text-ink-1000">
       <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-10 sm:py-24">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <nav aria-label="Footer">
             <p className="eyebrow text-muted-on-ink">Sitemap</p>
             <ul className="mt-4 space-y-2">
@@ -43,22 +42,6 @@ export function Footer() {
               </li>
             </ul>
           </nav>
-          <div>
-            <p className="eyebrow text-muted-on-ink">Projects</p>
-            <ul className="mt-4 space-y-2">
-              {projects.map((project) => (
-                <li key={project.slug}>
-                  <NavLink
-                    to={`/work/${project.slug}`}
-                    prefetch="intent"
-                    className={footerLinkClass}
-                  >
-                    {project.title}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
           <div>
             <p className="eyebrow text-muted-on-ink">Connect</p>
             <ul className="mt-4 space-y-2">

@@ -9,15 +9,13 @@ describe("formatTitle", () => {
   });
 
   it("appends the site name after a crumb", () => {
-    expect(formatTitle("Work")).toBe("Work · Yash Kashti");
+    expect(formatTitle("About")).toBe("About · Yash Kashti");
   });
 });
 
 describe("absoluteUrl", () => {
   it("resolves site-root-relative paths", () => {
-    expect(absoluteUrl("/work/herb-house")).toBe(
-      "https://yashkashti.me/work/herb-house",
-    );
+    expect(absoluteUrl("/about")).toBe("https://yashkashti.me/about");
   });
 
   it("passes absolute URLs through unchanged", () => {
