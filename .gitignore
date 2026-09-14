@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+.omo/
+.codegraph/
+.playwright-mcp/
+.vitest/
+
+# secrets
+.env
+.env.*
+!.env.example

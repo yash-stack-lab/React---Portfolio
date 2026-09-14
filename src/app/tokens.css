@@ -1,0 +1,83 @@
+@theme {
+  /* ── Color system (design-system §1) ─────────────────────────── */
+  --color-ink-900: #101216;
+  --color-ink-700: #3c4147;
+  --color-ink-500: #6b7076;
+  --color-ink-300: #c9cdd3;
+  --color-ink-100: #e8eaec;
+  --color-ink-1000: #f3f4f5;
+  --color-paper-50: #fafaf7;
+  --color-paper-100: #f1f1ec;
+  --color-surface: #ffffff;
+  --color-accent: #1a47e6;
+  --color-accent-strong: #1237bc;
+  --color-accent-tint: rgb(26 71 230 / 0.08);
+  --color-accent-contrast: #6b8af8;
+  --color-accent-contrast-strong: #8ba4ff;
+  --color-ok: #16794c;
+  --color-warn: #b54708;
+  --color-muted-on-ink: #a6abb3;
+  --color-hairline: #23262b;
+
+  /* ── Typography (design-system §2) ────────────────────────────── */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Font hierarchy (design-system §3) ────────────────────────── */
+  --text-display-xl: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-l: clamp(2rem, 4vw, 3.25rem);
+  --text-display-l--line-height: 1.08;
+  --text-display-l--letter-spacing: -0.015em;
+  --text-wordmark: clamp(2.5rem, 8vw, 4.5rem);
+  --text-wordmark--line-height: 1.02;
+  --text-wordmark--letter-spacing: -0.02em;
+  --text-display-m: clamp(1.5rem, 2.5vw, 2rem);
+  --text-display-m--line-height: 1.15;
+  --text-display-m--letter-spacing: -0.01em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.3;
+  --text-body-l: 1.125rem;
+  --text-body-l--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-data: 0.8125rem;
+  --text-data--line-height: 1.4;
+  --text-data--letter-spacing: 0.02em;
+
+  /* ── Spacing scale (design-system §4) ─────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ── Border radius (design-system §6) ─────────────────────────── */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 999px;
+
+  /* ── Shadows (design-system §7) ───────────────────────────────── */
+  --shadow-1: 0 1px 2px rgb(16 18 22 / 0.06);
+  --shadow-2: 0 4px 12px rgb(16 18 22 / 0.09);
+  --shadow-3: 0 16px 40px rgb(16 18 22 / 0.12);
+  --shadow-focus: 0 0 0 3px var(--color-accent-tint);
+
+  /* ── Motion (design-system §18) ───────────────────────────────── */
+  --ease-blueprint: cubic-bezier(0.22, 1, 0.36, 1);
+}

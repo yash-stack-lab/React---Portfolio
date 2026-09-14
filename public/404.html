@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Yash Kashti</title>
+    <script>
+      (function () {
+        try {
+          var p = location.pathname + location.search + location.hash;
+          if (p && p !== "/") sessionStorage.setItem("yk:redirect", p);
+        } catch (e) {}
+        location.replace("/");
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
