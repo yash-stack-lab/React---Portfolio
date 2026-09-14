@@ -34,7 +34,7 @@ export default function WorkIndexPage() {
     <>
       <Seo
         title={cat && cat !== "all" ? `${domainLabel(cat)} — Work` : "Work"}
-              description="Three web applications, built end-to-end."
+        description="Three web applications, built end-to-end."
         path="/work"
       />
       <PageShell>
@@ -43,7 +43,7 @@ export default function WorkIndexPage() {
             as="h1"
             eyebrow="Work / 01"
             title="Work"
-        description="Three web applications, built end-to-end."
+            description="Three web applications, built end-to-end."
           />
           {projects.length > 4 ? <FilterBar domains={domains} /> : null}
 

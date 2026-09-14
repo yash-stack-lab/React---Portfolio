@@ -16,7 +16,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-transparent bg-ink-900 text-paper-50 dark:border-hairline dark:bg-surface dark:text-ink-1000">
-      <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-10 sm:py-24">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <nav aria-label="Footer">
             <p className="eyebrow text-muted-on-ink">Sitemap</p>

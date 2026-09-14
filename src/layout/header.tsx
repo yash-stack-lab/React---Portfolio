@@ -19,7 +19,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-ink-300 bg-paper-50/90 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-[75rem] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 w-full max-w-[75rem] items-center justify-between px-5 sm:px-10">
           <NavLink
             to="/"
             className="font-display text-title text-ink-900 transition-colors ease-blueprint hover:text-ink-700"

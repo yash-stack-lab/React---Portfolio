@@ -18,7 +18,6 @@ export function FilterBar({ domains }: { domains: string[] }) {
   const chip = (active: boolean) =>
     cn(
       "inline-flex items-center rounded-sm border px-3 py-1.5 font-mono text-caption lowercase transition-colors duration-150 ease-blueprint",
-      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
       active
         ? "border-ink-900 bg-ink-900 text-paper-50"
         : "border-ink-100 bg-transparent text-ink-500 hover:border-ink-500 hover:text-ink-900",

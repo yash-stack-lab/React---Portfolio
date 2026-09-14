@@ -54,7 +54,7 @@ function Block({
     <>
       <p className="eyebrow text-accent">{sectionEyebrow(section, index)}</p>
       {!isLead ? (
-        <h2 className="mt-3 font-display text-title text-ink-900">
+        <h2 className="mt-3 font-display text-display-m text-ink-900">
           {section.heading}
         </h2>
       ) : null}
@@ -217,6 +217,10 @@ function GalleryGrid({ figures }: { figures: ProjectMedia[] }): ReactElement {
         setActive((i) =>
           i === null ? i : (i - 1 + figures.length) % figures.length,
         );
+      } else if (event.key === "Tab") {
+        // Close is the dialog's only focusable — keep Tab from leaking behind the overlay.
+        event.preventDefault();
+        closeRef.current?.focus();
       }
     };
 

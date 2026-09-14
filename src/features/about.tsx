@@ -102,7 +102,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal>
-          <section className="py-20 sm:py-28">
+          <section className="py-24 sm:py-32">
             <SectionHeading
               eyebrow="Philosophy"
               title="How I think"
@@ -126,7 +126,7 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal>
-          <section className="flex flex-wrap gap-4 border-t border-ink-100 py-20 sm:py-28">
+          <section className="flex flex-wrap gap-4 border-t border-ink-100 py-24 sm:py-32">
             <Button asChild size="lg" variant="ghost">
               <NavLink to="/experience">Experience</NavLink>
             </Button>

@@ -96,7 +96,7 @@ export function MobileNav({
       aria-label="Menu"
       className="fixed inset-0 z-50 bg-ink-900 text-paper-50 dark:bg-surface dark:text-ink-1000"
     >
-      <div className="mx-auto flex h-full w-full max-w-[75rem] flex-col px-5 sm:px-8">
+      <div className="mx-auto flex h-full w-full max-w-[75rem] flex-col px-5 sm:px-10">
         <div className="flex h-16 items-center justify-between">
           <span className="font-display text-title text-paper-50 dark:text-ink-1000">
             Yash Kashti

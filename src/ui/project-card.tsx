@@ -32,26 +32,6 @@ export function ProjectCard({
         className,
       )}
     >
-      <Link
-        to={`/work/${project.slug}`}
-        prefetch="intent"
-        className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        aria-label={`View case study: ${project.title}`}
-      >
-        <div className="relative aspect-[4/3] overflow-hidden bg-paper-100">
-          <div className="dot-grid absolute inset-0" aria-hidden="true" />
-          <span
-            className="absolute inset-0 flex items-center justify-center font-display text-display-xl text-ink-900 opacity-[0.08] select-none"
-            aria-hidden="true"
-          >
-            {project.title.charAt(0)}
-          </span>
-          <span className="absolute bottom-3 left-3 font-mono text-data uppercase tracking-wide text-ink-700">
-            spec{primary ? `: ${primary}` : ""}
-          </span>
-        </div>
-      </Link>
-
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <p className="font-mono text-data font-medium uppercase tracking-[0.1em] text-ink-500">
           {padded} · {project.category.scope}
@@ -70,7 +50,6 @@ export function ProjectCard({
           <Link
             to={`/work/${project.slug}`}
             prefetch="intent"
-            className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {project.title}
           </Link>,
@@ -95,7 +74,7 @@ export function ProjectCard({
             <a
               href={project.links.find((l) => l.type === "github")!.url}
               {...externalLinkProps()}
-              className="inline-flex items-center gap-2 text-ink-500 transition-colors ease-blueprint hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex items-center gap-2 text-ink-500 transition-colors ease-blueprint hover:text-ink-900"
               aria-label={`${project.title} on GitHub (opens in new tab)`}
             >
               <GitHubIcon className="h-5 w-5" aria-hidden="true" />
@@ -106,7 +85,7 @@ export function ProjectCard({
           <Link
             to={`/work/${project.slug}`}
             prefetch="intent"
-            className="ml-auto inline-flex items-center gap-1.5 font-mono text-caption text-ink-500 transition-colors ease-blueprint hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="ml-auto inline-flex items-center gap-1.5 font-mono text-caption text-ink-500 transition-colors ease-blueprint hover:text-ink-900"
           >
             Case study
             <ArrowRight

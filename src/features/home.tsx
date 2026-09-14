@@ -112,14 +112,14 @@ export default function HomePage() {
                     >
                       {site.email}
                     </a>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-1">
                       {socials.map((s) => (
                         <a
                           key={s.label}
                           href={s.url}
                           {...externalLinkProps()}
                           aria-label={`${s.label} (opens in new tab)`}
-                          className="text-ink-500 transition-colors ease-blueprint hover:text-ink-900"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-500 transition-colors ease-blueprint hover:bg-ink-100 hover:text-ink-900"
                         >
                           <span className="sr-only">{s.label}</span>
                           <SocialIcon

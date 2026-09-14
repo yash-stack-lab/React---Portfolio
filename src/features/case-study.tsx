@@ -20,9 +20,6 @@ import { Reveal } from "@/ui/reveal";
 import { Tag } from "@/ui/tag";
 import { CaseStudyBlocks } from "@/features/case-study-blocks";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
 export default function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProject(slug, projects) : undefined;
@@ -195,7 +192,7 @@ export default function CaseStudyPage() {
                 <a
                   key={heading.id}
                   href={`#${heading.id}`}
-                  className={`font-mono text-caption text-ink-500 transition-colors ease-blueprint hover:text-accent ${focusRing}`}
+                  className="font-mono text-caption text-ink-500 transition-colors ease-blueprint hover:text-accent"
                 >
                   {heading.label}
                 </a>
