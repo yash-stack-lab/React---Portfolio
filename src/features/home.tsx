@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/ui/button";
 import { Container } from "@/ui/container";
@@ -39,7 +40,7 @@ export default function HomePage() {
                 paddingBottom: "clamp(1.5rem, 4vw, 3.5rem)",
                 display: "grid",
                 gap: "clamp(2rem, 4vw, 4rem)",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
                 alignItems: "end",
               }}
             >
@@ -135,7 +136,7 @@ export default function HomePage() {
               style={{
                 display: "grid",
                 gap: "var(--ui-s-8)",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
                 alignItems: "start",
               }}
             >
@@ -203,16 +204,17 @@ export default function HomePage() {
                 </div>
                 <div style={{ borderTop: "1px solid var(--ui-line)", paddingTop: "var(--ui-s-3)" }}>
                   <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Elsewhere</p>
-                  <div style={{ marginTop: "var(--ui-sp-2)", display: "flex", gap: "var(--ui-s-3)", flexWrap: "wrap" }}>
+                  <div style={{ marginTop: "var(--ui-sp-2)", display: "flex", gap: "var(--ui-s-4)", flexWrap: "wrap" }}>
                     {socials.map((s) => (
                       <a
                         key={s.label}
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: "var(--ui-link)", fontSize: "var(--ui-t-body-2)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ui-link)", fontSize: "var(--ui-t-body-2)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                       >
                         {s.label}
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     ))}
                   </div>

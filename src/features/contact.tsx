@@ -41,7 +41,7 @@ export default function ContactPage() {
                 paddingTop: "clamp(1.5rem, 4vw, 3.5rem)",
                 display: "grid",
                 gap: "clamp(2rem, 4vw, 3.5rem)",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
                 alignItems: "start",
               }}
             >
@@ -98,7 +98,7 @@ export default function ContactPage() {
                         key={s.label}
                         href={s.url}
                         {...externalLinkProps()}
-                        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ui-ink-2)", textDecoration: "none" }}
+                        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ui-link)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                       >
                         {s.label}
                         <ArrowUpRight size={14} aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function ContactPage() {
       <Section surface="subtle">
         <Container>
           <Reveal>
-            <div style={{ display: "grid", gap: "var(--ui-s-8)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", alignItems: "start" }}>
+            <div style={{ display: "grid", gap: "var(--ui-s-8)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", alignItems: "start" }}>
               <div style={{ maxWidth: "30rem" }}>
                 <SectionHeader
                   eyebrow="Message"
@@ -144,7 +144,7 @@ export default function ContactPage() {
                   <span className="meta-label" style={{ color: "var(--ui-ink-3)" }}>Message</span>
                   <Textarea id="message" name="message" rows={6} required placeholder="What are you working on?" />
                 </label>
-                <div style={{ display: "flex", gap: "var(--ui-s-4)", alignItems: "center", flexWrap: "wrap" }}>
+                <div style={{ display: "grid", gap: "var(--ui-sp-3)", justifyItems: "start" }}>
                   <Button type="submit" variant="solid" size="lg">
                     Send message
                   </Button>

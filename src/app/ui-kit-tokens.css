@@ -16,11 +16,11 @@
   --ui-black: #000000;
 
   /* ── Surfaces ── */
-  --ui-surface: #ffffff;
-  --ui-surface-2: #fafaf7;
-  --ui-subtle: #fafaf7;
-  --ui-subtle-2: #f1f1ec;
-  --ui-band-subtle: #fafaf7;
+  --ui-surface: #fafaf7;
+  --ui-surface-2: #f1f1ec;
+  --ui-subtle: #f1f1ec;
+  --ui-subtle-2: #e8e8e2;
+  --ui-band-subtle: #f1f1ec;
   --ui-band-accent: rgb(26 71 230 / 0.08);
 
   /* ── Accent ramp (portfolio blue) ── */

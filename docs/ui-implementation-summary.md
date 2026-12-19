@@ -104,3 +104,24 @@ Additional safe P2/P3 items completed after approval to continue:
 - `npm run lint` — PASS (0 errors, 4 pre-existing warnings)
 - `npm test` — PASS (4 files, 25 tests)
 - `npm run build` — PASS
+
+## Visual QA pass (recommended items 1-2 implemented)
+
+Implemented the approved visual-QA follow-up (systemic consistency + layout polish):
+
+- `src/ui/section-header/SectionHeader.tsx` - stronger default section heading tier (`display-3` + sentence case) for consistent hierarchy; added `titleSentenceCase` prop.
+- `src/app/index.css` - tuned `.meta-label` readability (letter-spacing/line-height).
+- `src/features/home.tsx` - standardized social link styling (consistent with content links), stacked hero/grid earlier on tablet to avoid cramped 2-col layout.
+- `src/features/about.tsx` - standardized detail grid break behavior (2x2 on tablet), simplified capability rows to avoid 50/50 label/tag split, safer timeline min width, tablet stacking adjustment.
+- `src/features/contact.tsx` - standardized social link styling, tablet stacking adjustments, cleaner submit action layout (helper text under button).
+
+### Post-QA validation
+- `npm run typecheck` — PASS
+- `npm run lint` — PASS (0 errors, 4 pre-existing warnings)
+- `npm test` — PASS (4 files, 25 tests)
+- `npm run build` — PASS
+- Playwright DOM sanity check (preview): section H2s now 32px on desktop About/Contact (was 20px), home/tablet hero stacks (no cramped 2-col), no overflow.
+
+## Background color adjustment
+- `src/app/ui-kit-tokens.css` - switched default surfaces from white to existing warm cream/beige palette (`--ui-surface: #fafaf7`, `--ui-subtle: #f1f1ec`, `--ui-subtle-2: #e8e8e2`) to match the repo's existing tone.
+- `src/ui/section/Section.module.scss` - white section now uses `--ui-surface` (cream) instead of pure white.

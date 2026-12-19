@@ -5,7 +5,7 @@ import styles from './SectionHeader.module.scss';
 
 export interface SectionHeaderProps {
   title: string;
-  /** Where the page sits — a `Breadcrumb`, above the title. */
+  /** Where the page sits - a `Breadcrumb`, above the title. */
   breadcrumb?: ReactNode;
   /** The small uppercase label above the title, with its leading dot. */
   eyebrow?: string;
@@ -30,6 +30,8 @@ export interface SectionHeaderProps {
   align?: 'start' | 'end';
   /** The brand's 3px spectrum rule under the header. Landing-page mastheads only. */
   rule?: boolean;
+  /** Opts a page/section title out of an uppercase display role. */
+  titleSentenceCase?: boolean;
   titleAs?: 'h1' | 'h2' | 'h3';
   className?: string;
 }
@@ -51,10 +53,12 @@ export function SectionHeader({
   align = 'end',
   rule = false,
   titleType,
+  titleSentenceCase,
   titleAs,
   className,
 }: SectionHeaderProps) {
-  const role = titleType ?? (size === 'page' ? 'h2' : 'h3');
+  const role = titleType ?? (size === 'page' ? 'display-3' : 'h3');
+  const sentenceCase = titleSentenceCase ?? size === 'page';
   const tag = titleAs ?? 'h2';
   return (
     <>
@@ -74,7 +78,7 @@ export function SectionHeader({
               {eyebrow}
             </Typography>
           ) : null}
-          <Typography type={role} tag={tag}>
+          <Typography type={role} tag={tag} sentenceCase={sentenceCase}>
             {title}
           </Typography>
           {sub ? (

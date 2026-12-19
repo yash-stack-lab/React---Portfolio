@@ -51,7 +51,7 @@ export default function AboutPage() {
                 paddingTop: "clamp(1.5rem, 4vw, 3.5rem)",
                 display: "grid",
                 gap: "clamp(2rem, 4vw, 3.5rem)",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
                 alignItems: "start",
               }}
             >
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 marginTop: "var(--ui-s-6)",
                 display: "grid",
                 gap: "var(--ui-s-6)",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
               }}
             >
               <Detail label="Role" value={profile.roles.join(", ")} />
@@ -162,8 +162,8 @@ export default function AboutPage() {
                   key={group.key}
                   style={{
                     display: "grid",
-                    gap: "var(--ui-s-3)",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                    gap: "var(--ui-s-2) var(--ui-s-6)",
+                    gridTemplateColumns: "minmax(0, 1fr)",
                     alignItems: "start",
                     borderTop: "1px solid var(--ui-line)",
                     paddingTop: "var(--ui-s-4)",
@@ -302,8 +302,8 @@ function TimelineRow({
     <div
       style={{
         display: "grid",
-        gap: "var(--ui-sp-2)",
-        gridTemplateColumns: "minmax(120px, 11rem) 1fr",
+        gap: "var(--ui-sp-2) var(--ui-s-4)",
+        gridTemplateColumns: "minmax(96px, 10rem) minmax(0, 1fr)",
         alignItems: "start",
         borderTop: "1px solid var(--ui-line)",
         paddingTop: "var(--ui-s-3)",
