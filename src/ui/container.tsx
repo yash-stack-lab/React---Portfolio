@@ -10,8 +10,8 @@ export interface ContainerProps {
 }
 
 /**
- * Container — the single layout grid. 1440px max width, 24px edge padding.
- * Every page shell is built on this.
+ * Container — the single layout grid. 1440px max width, 24px edge padding
+ * collapsing to 16px on small screens. Every page shell is built on this.
  *
  * Separate from `Section` on purpose: a band's surface runs edge to edge while its content does
  * not, and one component doing both means a full-bleed image inside a constrained section needs
@@ -21,7 +21,8 @@ export function Container({ children, className, size = "lg", width }: Container
   return (
     <div
       className={cn(
-        "mx-auto w-full px-[var(--ui-page-inset)]",
+        "mx-auto w-full",
+        "px-4 sm:px-6 lg:px-[var(--ui-page-inset)]",
         width === "reading"
           ? "max-w-[760px]"
           : width === "prose"

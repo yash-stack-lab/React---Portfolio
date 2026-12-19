@@ -42,8 +42,9 @@ export function Section({
         surface === "subtle" && "bg-[var(--ui-subtle)] text-[var(--ui-ink)]",
         surface === "accent" && "bg-[var(--ui-band-accent)] text-[var(--ui-ink)]",
         surface === "primary" && "bg-[var(--ui-primary)] text-[var(--ui-white)]",
-        // The UI kit's vertical rhythm: clamp(48px, 8vw, 128px)
-        !flush && "py-[var(--ui-section-y)]",
+        // The UI kit's vertical rhythm: clamp(48px, 8vw, 128px).
+        // On mobile, scale it down so sections don't feel too tall on small screens.
+        !flush && "py-[var(--ui-section-y)] sm:py-[var(--ui-section-y)]",
         className,
       )}
       {...rest}
