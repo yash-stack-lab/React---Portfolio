@@ -1,0 +1,285 @@
+/*
+ * The type roles, one class each, matching `.ds-*` in the reference stylesheet value for value — plus
+ * `caption`, the 12px fine print the brand's modules set themselves.
+ *
+ * SIZES COME FROM `--ui-t-*` TOKENS, never from a literal here: those tokens step at 1024px, so
+ * every role is responsive and the breakpoint lives in one place (styles/tokens.scss).
+ *
+ * WEIGHT IS PART OF THE ROLE, not a free axis: Light (300) for display, headings and prose,
+ * Regular for the small uppercase UI roles. `.regular` and `.medium` are the brand's two opt-outs.
+ */
+
+.display1,
+.display2,
+.display3 {
+  font-weight: var(--ui-fw-light);
+  letter-spacing: var(--ui-tracking-tight);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display1 {
+  font-size: var(--ui-t-display-1);
+  line-height: var(--ui-t-display-1-lh);
+}
+
+.display2 {
+  font-size: var(--ui-t-display-2);
+  line-height: var(--ui-t-display-2-lh);
+}
+
+.display3 {
+  font-size: var(--ui-t-display-3);
+  line-height: var(--ui-t-display-3-lh);
+}
+
+/* Headlines are sentence case in this brand; the display roles above are the shouted ones. A
+   balanced wrap keeps a two-line title from ending on a single word. */
+.h1,
+.h2,
+.h3 {
+  font-weight: var(--ui-fw-light);
+  letter-spacing: var(--ui-tracking-tight);
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: var(--ui-t-headline-1);
+  line-height: var(--ui-t-headline-1-lh);
+}
+
+.h2 {
+  font-size: var(--ui-t-headline-2);
+  line-height: var(--ui-t-headline-2-lh);
+}
+
+.h3 {
+  font-size: var(--ui-t-headline-3);
+  line-height: var(--ui-t-headline-3-lh);
+}
+
+/* h4 IS a subhead in the brand — the same size and treatment as subhead-2, kept as its own role
+   because that is how the catalogue's markup names it. */
+.h4,
+.subhead1,
+.subhead2,
+.subhead3 {
+  line-height: 100%;
+  font-weight: var(--ui-fw-regular);
+  letter-spacing: var(--ui-tracking-tight);
+  text-transform: uppercase;
+}
+
+.h4,
+.subhead2 {
+  font-size: var(--ui-t-subhead-2);
+}
+
+.subhead1 {
+  font-size: var(--ui-t-subhead-1);
+}
+
+.subhead3 {
+  font-size: var(--ui-t-subhead-3);
+}
+
+.lead,
+.body1 {
+  font-size: var(--ui-t-body-1);
+  line-height: var(--ui-t-body-1-lh);
+  letter-spacing: var(--ui-t-body-1-ls);
+  font-weight: var(--ui-fw-light);
+}
+
+.body2 {
+  font-size: var(--ui-t-body-2);
+  line-height: var(--ui-t-body-2-lh);
+  letter-spacing: var(--ui-t-body-2-ls);
+  font-weight: var(--ui-fw-light);
+}
+
+.body3 {
+  font-size: var(--ui-t-body-3);
+  line-height: var(--ui-t-body-3-lh);
+  letter-spacing: var(--ui-t-body-3-ls);
+  font-weight: var(--ui-fw-light);
+}
+
+/* `small` sets no weight, as the brand's own rule does not: it inherits the run it sits in,
+   which is what makes it usable inside a paragraph. */
+.small {
+  font-size: var(--ui-t-body-3);
+  line-height: var(--ui-t-body-3-lh);
+  letter-spacing: var(--ui-t-body-3-ls);
+}
+
+/* Fine print for UI chrome. A fixed 12px, not a responsive role: it labels controls and records,
+   and a label should not change size with the viewport. */
+.caption {
+  font-size: var(--ui-t-caption);
+  line-height: 1.45;
+  font-weight: var(--ui-fw-light);
+  letter-spacing: var(--ui-tracking-normal);
+}
+
+.label,
+.labelUpper {
+  font-size: var(--ui-t-label);
+  line-height: 100%;
+  font-weight: var(--ui-fw-regular);
+  letter-spacing: var(--ui-tracking-normal);
+}
+
+.labelUpper {
+  text-transform: uppercase;
+}
+
+.nav {
+  font-size: var(--ui-t-nav);
+  line-height: 110%;
+  font-weight: var(--ui-fw-regular);
+  letter-spacing: var(--ui-tracking-normal);
+  text-transform: uppercase;
+}
+
+/* Rare emphasis: 56px on a phone, 80px from 1024px. A figure, not a heading. */
+.number {
+  font-size: var(--ui-t-number);
+  line-height: 100%;
+  font-weight: var(--ui-fw-light);
+  letter-spacing: var(--ui-tracking-tight);
+}
+
+/* The eyebrow carries a 4px accent dot as part of the role. A `::before`, so the element stays one
+   node and the text selects as one run. An app that wants the brand's plain eyebrow everywhere
+   sets `--ui-eyebrow-dot: none` once, rather than `plain` on every one (`is-plain`: "where the dot
+   device is unwanted"). */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ui-t-label);
+  line-height: 100%;
+  font-weight: var(--ui-fw-regular);
+  letter-spacing: var(--ui-tracking-normal);
+  text-transform: uppercase;
+  color: var(--ui-primary);
+
+  &::before {
+    content: var(--ui-eyebrow-dot, '');
+    width: 4px;
+    height: 4px;
+    flex-shrink: 0;
+    border-radius: var(--ui-r-full);
+    background: var(--ui-accent-800);
+  }
+}
+
+/* The compact eyebrow for a card or a side panel: smaller, so the wide tracking keeps it legible
+   as a label rather than letting it read as body text in capitals. */
+.eyebrowSm {
+  font-size: var(--ui-t-caption);
+  letter-spacing: 0.08em;
+}
+
+/* The brand's `is-plain`: the same label without the dot. */
+.plain::before {
+  content: none;
+}
+
+/* On a dark surface the text goes white and the eyebrow's dot goes to the PALE accent — the deep
+   accent-800 disappears against primary. */
+.inverse {
+  color: var(--ui-white);
+
+  &::before {
+    background: var(--ui-accent-500);
+  }
+}
+
+/*
+ * MUTED is not grey. The brand's note: supporting text is de-emphasised by WEIGHT and SIZE, never
+ * grey — so on a light surface muted text stays primary and a smaller role at Light does the work.
+ */
+.muted {
+  color: var(--ui-primary);
+}
+
+/* SOFT is the grey: for UI text that has to read as secondary at a glance. */
+.soft {
+  color: var(--ui-ink-soft);
+}
+
+/* On primary, both de-emphasised treatments are white at 72%. */
+.inverse.muted,
+.inverse.soft {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.regular {
+  font-weight: var(--ui-fw-regular);
+}
+
+.medium {
+  font-weight: var(--ui-fw-medium);
+}
+
+/* The brand's `ds-sentence`: opts one run out of an uppercase role. */
+.sentence {
+  text-transform: none;
+}
+
+/*
+ * THE MARGIN RESET HAS ZERO SPECIFICITY. Every role wants `margin: 0`, but at class specificity
+ * that reset ties with a caller's positioning class and the tie goes to whichever stylesheet the
+ * bundler emits last. `:where()` contributes nothing, so the reset applies by default and any
+ * caller class beats it: an atom's defaults yield to the layout it is placed in.
+ */
+:where(
+  .display1,
+  .display2,
+  .display3,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .subhead1,
+  .subhead2,
+  .subhead3,
+  .lead,
+  .body1,
+  .body2,
+  .body3,
+  .caption,
+  .label,
+  .labelUpper,
+  .eyebrow,
+  .number,
+  .nav
+) {
+  margin: 0;
+}
+
+/*
+ * THE WEIGHT, AT DOUBLED SPECIFICITY. The reference stylesheet carries
+ * `.ds-root :where(h1, h2, h3, h4, h5, h6) { font-weight: inherit; }`, whose specificity is exactly
+ * one class — a tie with these, settled by stylesheet order, and the globally imported brand sheet
+ * wins it: a Regular role on a heading element would render Light. Doubling the class beats that
+ * rule outright, whatever order the two sheets load in. The brand sheet is vendored, so the fix
+ * belongs here.
+ */
+.h4.h4,
+.subhead1.subhead1,
+.subhead2.subhead2,
+.subhead3.subhead3,
+.label.label,
+.labelUpper.labelUpper,
+.eyebrow.eyebrow,
+.nav.nav,
+.regular.regular {
+  font-weight: var(--ui-fw-regular);
+}
+
+.medium.medium {
+  font-weight: var(--ui-fw-medium);
+}

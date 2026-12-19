@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
-import { Container } from "@/ui/container";
+import { Container } from '@/ui/container';
 
 export function PageShell({
   children,

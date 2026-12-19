@@ -1,0 +1,62 @@
+// Sass-level maps.
+//
+// These are NOT a second copy of the design tokens — every value below is a `var(--ui-*)`
+// reference, so the runtime source of truth stays `styles/tokens.scss` and a host app can
+// still override a token at runtime. What the maps buy is @each: one loop emits the whole
+// gap or span scale instead of thirteen near-identical blocks that drift.
+
+// Breakpoints. MIN-WIDTH ONLY — see the `from()` mixin. There is deliberately no `to()`
+// counterpart: a max-width query is how a mobile-first sheet quietly becomes a
+// desktop-first one with extra steps.
+//
+// The values are the points where layouts actually change, not a generic device ladder: 600px is
+// where a card can hold two columns of figures, 760px is where a five-step stepper fits on one
+// line, 900px is where the 12-column grid starts to earn its spans, 1024px is where the app nav
+// stops being a drawer and sits beside the page (the same point the type scale steps up), and
+// 1180px is `--max-w`, the page's own ceiling.
+$bp: (
+  sm: 600px,
+  stepper: 760px,
+  md: 900px,
+  nav: 1024px,
+  lg: 1180px,
+);
+
+// Spacing steps → the class suffix each one is exposed under.
+$gaps: (
+  0: 0,
+  1: var(--ui-s-1),
+  2: var(--ui-s-2),
+  3: var(--ui-s-3),
+  4: var(--ui-s-4),
+  /* 20px, between 4 and 5: the form rhythm — fields stacked in a form, a card's title above its
+     body. Keyed `4-5` because a `.` cannot appear in a class name; components take it as `4.5`. */
+  '4-5': var(--ui-s-5),
+  5: var(--ui-s-6),
+  6: var(--ui-s-8),
+  /*
+   * The larger steps, for the gaps a page SECTION needs — 40, 48 and 64px.
+   */
+  7: var(--ui-s-10),
+  8: var(--ui-s-12),
+  9: var(--ui-s-16),
+);
+
+// The only spans the 12-column grid offers. Deliberately not 1–12: a card narrower than a
+// quarter cannot hold a chart, and the audit found no call site that wanted one.
+$spans: (3, 4, 6, 8, 12);
+
+$align: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  stretch: stretch,
+  baseline: baseline,
+);
+
+$justify: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  between: space-between,
+);

@@ -1,0 +1,196 @@
+@use '../../styles/mixins' as m;
+
+// Same portalled sibling shape as Modal: Radix renders the overlay and the panel next to each
+// other, so the panel pins itself to an edge rather than being placed by a parent. The backdrop
+// is literally Modal's, shared through the dialog mixins; only the panel differs.
+@include m.dialog-backdrop-keyframes;
+
+.backdrop {
+  @include m.dialog-backdrop;
+}
+
+.panel {
+  position: fixed;
+  z-index: var(--ui-z-panel);
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-lg);
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+
+  @include m.reduced-motion {
+    animation: none;
+  }
+}
+
+// Each edge needs its own inset triple AND its own keyframe, because the slide axis differs and
+// an animated transform replaces the static one outright rather than composing with it.
+.right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 86%);
+  animation: slide-from-right var(--ui-dur-mid) var(--ui-ease-enter);
+
+  &[data-state='closed'] {
+    animation: slide-to-right var(--ui-dur-fast) var(--ui-ease);
+  }
+}
+
+.left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(360px, 86%);
+  animation: slide-from-left var(--ui-dur-mid) var(--ui-ease-enter);
+
+  &[data-state='closed'] {
+    animation: slide-to-left var(--ui-dur-fast) var(--ui-ease);
+  }
+}
+
+.bottom {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 85vh;
+  border-top-left-radius: var(--ui-r-lg);
+  border-top-right-radius: var(--ui-r-lg);
+  animation: slide-from-bottom var(--ui-dur-mid) var(--ui-ease-enter);
+
+  &[data-state='closed'] {
+    animation: slide-to-bottom var(--ui-dur-fast) var(--ui-ease);
+  }
+}
+
+// Size widens a side drawer and heightens a bottom one — the axis it grows along is the one the
+// reader did not choose by picking the edge.
+.right.s,
+.left.s {
+  width: min(300px, 86%);
+}
+
+.right.l,
+.left.l {
+  width: min(520px, 86%);
+}
+
+.bottom.s {
+  max-height: 50vh;
+}
+
+.bottom.l {
+  max-height: 95vh;
+}
+
+/* A drawer KEEPS its head rule, where a dialog drops it: the panel runs the full height of the
+   viewport, so without one the title floats against whatever the body starts with. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-s-3);
+  padding: var(--ui-s-5) var(--ui-s-6);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+/* Structure only. The type is `Typography type="h3"` — see the note on `Table`'s caption. */
+.title {
+  flex: 1;
+  margin: 0;
+  color: var(--ui-primary);
+}
+
+/* The way out a pointer user looks for, top right, where Escape and the backdrop are invisible. */
+.close {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--ui-s-2));
+}
+
+.body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-s-5);
+  padding: var(--ui-s-6);
+  overflow-y: auto;
+}
+
+/*
+ * The actions FILL the footer, one share each — where a dialog's sit right-aligned at their natural
+ * width. A drawer is narrow and its actions are the reason it was opened ("Apply filters", "Clear"),
+ * so they take the whole edge rather than huddling in a corner of it.
+ */
+.actions {
+  display: flex;
+  gap: var(--ui-s-3);
+  padding: var(--ui-s-5) var(--ui-s-6);
+  border-top: 1px solid var(--ui-line);
+
+  > * {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-to-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-to-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-from-bottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-to-bottom {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}

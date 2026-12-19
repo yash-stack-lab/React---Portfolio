@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as m;
+
+/* The brand's textarea (`.u05-textarea`): the shared control rule, 96px tall, resizable vertically. */
+
+.root {
+  @include m.field-control;
+
+  line-height: 1.5;
+  min-height: 96px;
+
+  /* VERTICAL ONLY, which is the brand's own value. Horizontal dragging would break the field out of
+     its column and take the form's layout with it; vertical only makes the field taller, which is
+     the one thing a reader writing a long answer actually wants. */
+  resize: vertical;
+}
+
+.compact {
+  @include m.field-density('compact');
+}
+
+/*
+ * `size="sm"` — the box AND the type, together. `.compact` above is the older padding-only axis and
+ * is deliberately left alone: brand templates pass `density="compact"` and their text must not move.
+ */
+.sm {
+  @include m.field-size('sm');
+}
+
+.count {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--ui-grey-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.over {
+  color: var(--ui-red);
+}

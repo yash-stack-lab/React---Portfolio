@@ -1,0 +1,132 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's input with a leading icon (`.u05-inputwrap`): a 16px grey-400 magnifier 12px in from
+ * the left, vertically centred, and 38px of left padding so the text clears it.
+ */
+
+.root {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+}
+
+.input {
+  @include m.field-control;
+
+  padding-inline-start: 38px;
+
+  /* The UA's own clear affordance would be a second, differently-styled one next to ours. */
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+/* Room for the clear button at the end, only while there is something to clear. */
+.hasValue {
+  padding-inline-end: 34px;
+}
+
+/*
+ * A FLOOR ON THE ROOT, CAPPED BY ITS PARENT.
+ *
+ * `.root` sets `min-width: 0` so a crowded toolbar can shrink it, but a search box narrower than its
+ * own placeholder is no use — hence a floor. Two things about it are load-bearing:
+ *
+ * - It sits on the ROOT, not the input. A floor on the input makes the input wider than its own box,
+ *   and it overflows onto the control beside it.
+ * - It is `min(<floor>, 100%)`. A bare `min-width` is honoured even when the parent has less room,
+ *   so the field overflows its slot instead; `100%` takes the parent's width when that is smaller.
+ *
+ * The floor is `--ui-search-min`, the same token `TableToolbar`'s search slot uses, so the field
+ * and the slot cannot disagree. Not on `.collapsible`, which drives its own width.
+ */
+.root:not(.collapsible) {
+  min-width: min(var(--ui-search-min), 100%);
+}
+
+.pill {
+  border-radius: var(--ui-r-full);
+}
+
+.icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ui-grey-400);
+  pointer-events: none;
+}
+
+/*
+ * The clear button is sized to the FIELD, not to the button scale: a 24px hit area inside the box,
+ * transparent and grey until hovered so it never competes with the text it clears.
+ */
+.clear {
+  position: absolute;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--ui-r-full);
+  color: var(--ui-grey-400);
+
+  &:hover:not(:disabled) {
+    background: var(--ui-grey-100);
+    color: var(--ui-primary);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* EXPAND IN PLACE. Collapsed it is a single icon; focusing it grows the field. Mobile first: on a
+   phone the field is always open and full width. */
+.collapsible {
+  width: 100%;
+
+  @include m.from(sm) {
+    width: auto;
+
+    .input {
+      width: 220px;
+      transition: width var(--ui-dur-mid) var(--ui-ease);
+    }
+
+    &.collapsed .input {
+      width: 40px;
+      padding-inline-end: 10px;
+      color: transparent;
+    }
+
+    @include m.reduced-motion {
+      .input {
+        transition: none;
+      }
+    }
+  }
+}
+
+/* The block axis only: the inline padding is where the magnifier and clear button live. */
+.compact,
+.sm {
+  padding-block: 8px;
+}
+
+.sm {
+  font-size: var(--ui-field-fs, var(--ui-t-body-3));
+}
+
+/* The top bar's search: a fixed 34px pill at 14px Light, its height set rather than grown from
+   padding so it lines up with the 32px avatar and icon buttons beside it. */
+.xs {
+  height: 34px;
+  min-height: 0;
+  padding-block: 0;
+  font-size: var(--ui-t-body-3);
+  font-weight: var(--ui-fw-light);
+}

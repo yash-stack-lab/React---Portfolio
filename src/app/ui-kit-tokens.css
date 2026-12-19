@@ -1,0 +1,246 @@
+/*
+ * UI kit design tokens, skinned to the portfolio brand.
+ *
+ * Every `--ui-*` custom property the kit's SCSS modules reference lives here.
+ * `:where(:root)` keeps specificity at 0, so the portfolio can override any token
+ * with a plain `:root { --ui-primary: … }` and no `!important`.
+ *
+ * Dark values are applied by the `prefers-color-scheme: dark` block in index.css.
+ */
+
+:where(:root),
+:where(.ui-scope) {
+  /* ── Core ── */
+  --ui-primary: #101216;
+  --ui-white: #ffffff;
+  --ui-black: #000000;
+
+  /* ── Surfaces ── */
+  --ui-surface: #ffffff;
+  --ui-surface-2: #fafaf7;
+  --ui-subtle: #fafaf7;
+  --ui-subtle-2: #f1f1ec;
+  --ui-band-subtle: #fafaf7;
+  --ui-band-accent: rgb(26 71 230 / 0.08);
+
+  /* ── Accent ramp (portfolio blue) ── */
+  --ui-accent-900: #1237bc;
+  --ui-accent-800: #1a47e6;
+  --ui-accent-700: #2a59f0;
+  --ui-accent-600: #6b8af8;
+  --ui-accent-500: #8ba4ff;
+  --ui-accent-100: rgb(26 71 230 / 0.08);
+  --ui-link: #1a47e6;
+
+  /* ── Status / data hues ── */
+  --ui-orange: #f97316;
+  --ui-orange-900: #9a3412;
+  --ui-yellow: #eab308;
+  --ui-yellow-900: #854d0e;
+  --ui-green: #16794c;
+  --ui-green-900: #14532d;
+  --ui-teal: #14b8a6;
+  --ui-blue: #1a47e6;
+  --ui-purple: #8b5cf6;
+  --ui-red: #b91c1c;
+  --ui-red-dark: #7f1d1d;
+  --ui-pink: #ec4899;
+
+  /* ── Neutrals ── */
+  --ui-grey-100: #f1f1ec;
+  --ui-grey-200: #e8eaec;
+  --ui-grey-300: #6b7076;
+  --ui-grey-400: #3c4147;
+  --ui-grey-500: #3c4147;
+  --ui-line: #e8eaec;
+  --ui-line-soft: #f1f1ec;
+
+  /* ── Ink tiers ── */
+  --ui-ink: #101216;
+  --ui-ink-2: #3c4147;
+  --ui-ink-3: #6b7076;
+  --ui-ink-soft: #6b7076;
+
+  /* ── Derived ── */
+  --ui-wash: color-mix(in srgb, var(--ui-primary) 6%, transparent);
+  --ui-soft-blue: color-mix(in srgb, var(--ui-accent-800) 12%, var(--ui-surface));
+  --ui-track: #f1f1ec;
+  --ui-focus: #1a47e6;
+  --ui-focus-soft: rgba(26 71 230 / 0.25);
+  --ui-scrim: rgba(16 18 22 / 0.6);
+  --ui-shimmer: color-mix(in srgb, var(--ui-accent-contrast-strong) 22%, var(--ui-surface-2));
+  --ui-hair: rgba(16 18 22 / 0.12);
+  --ui-hair-soft: rgba(16 18 22 / 0.07);
+
+  /* ── Status text ── */
+  --ui-pos: #16794c;
+  --ui-neg: #b91c1c;
+  --ui-success: #16794c;
+  --ui-error: #b91c1c;
+  --ui-warn: #b54708;
+
+  /* ── Gradients ── */
+  --ui-gradient: linear-gradient(to right, var(--ui-accent-800), #6366f1, var(--ui-accent-900));
+  --ui-spectrum: linear-gradient(
+    to right,
+    var(--ui-primary),
+    var(--ui-accent-900),
+    var(--ui-accent-800),
+    var(--ui-accent-600),
+    var(--ui-accent-500)
+  );
+
+  /* ── Shape ── */
+  --ui-r-xs: 2px;
+  --ui-r-sm: 4px;
+  --ui-r-md: 6px;
+  --ui-r-lg: 8px;
+  --ui-r-xl: 12px;
+  --ui-r-full: 9999px;
+
+  /* ── Elevation ── */
+  --ui-shadow-sm: 0 1px 2px rgb(16 18 22 / 0.06);
+  --ui-shadow-md: 0 4px 12px rgb(16 18 22 / 0.09);
+  --ui-shadow-lg: 0 16px 40px rgb(16 18 22 / 0.12);
+
+  /* ── Layering ── */
+  --ui-z-actionbar: 20;
+  --ui-z-header: 40;
+  --ui-z-nav-scrim: 55;
+  --ui-z-nav: 56;
+  --ui-z-banner: 60;
+  --ui-z-scrim: 100;
+  --ui-z-panel: 101;
+  --ui-z-popup: 105;
+  --ui-z-tooltip: 110;
+  --ui-z-toast: 120;
+
+  /* ── Motion ── */
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ui-dur: 150ms;
+  --ui-dur-fast: var(--ui-dur);
+  --ui-dur-link: 250ms;
+  --ui-dur-nav: 300ms;
+  --ui-ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-menu: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-dur-mid: 200ms;
+  --ui-dur-slow: 320ms;
+
+  /* ── Shell ── */
+  --ui-topbar-h: 56px;
+  --ui-bottom-clearance: var(--ui-s-5);
+  --ui-nav-w: 240px;
+  --ui-nav-row-py: 9px;
+  --ui-app-max: 1600px;
+  --ui-inset: 24px;
+
+  /* ── Control heights ── */
+  --ui-control-h-sm: 40px;
+  --ui-control-h-md: 46px;
+  --ui-control-h-lg: 52px;
+
+  /* ── Spacing ── */
+  --ui-s-1: 4px;
+  --ui-s-2: 8px;
+  --ui-s-3: 12px;
+  --ui-s-4: 16px;
+  --ui-s-5: 20px;
+  --ui-s-6: 24px;
+  --ui-s-8: 32px;
+  --ui-s-10: 40px;
+  --ui-s-12: 48px;
+  --ui-s-16: 64px;
+  --ui-s-20: 80px;
+  --ui-s-24: 96px;
+  --ui-s-32: 128px;
+
+  --ui-sp-0: 0;
+  --ui-sp-1: 2px;
+  --ui-sp-2: 4px;
+  --ui-sp-3: 6px;
+  --ui-sp-4: 8px;
+  --ui-sp-5: 10px;
+  --ui-sp-6: 12px;
+  --ui-sp-7: 14px;
+  --ui-sp-8: 16px;
+  --ui-sp-9: 18px;
+  --ui-sp-10: 24px;
+  --ui-sp-11: 32px;
+  --ui-sp-12: 48px;
+
+  /* ── Type ── */
+  --ui-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --ui-fw-light: 300;
+  --ui-fw-regular: 400;
+  --ui-fw-medium: 500;
+
+  --ui-t-display-1: clamp(2.75rem, 6vw, 4.75rem);
+  --ui-t-display-1-lh: 1.02;
+  --ui-t-display-2: clamp(2rem, 4vw, 3.25rem);
+  --ui-t-display-2-lh: 1.08;
+  --ui-t-display-3: clamp(1.5rem, 2.5vw, 2rem);
+  --ui-t-display-3-lh: 1.15;
+  --ui-t-headline-1: 1.25rem;
+  --ui-t-headline-1-lh: 1.3;
+  --ui-t-headline-2: 1.25rem;
+  --ui-t-headline-2-lh: 1.3;
+  --ui-t-headline-3: 18px;
+  --ui-t-headline-3-lh: 1.3;
+  --ui-t-subhead-1: 1.125rem;
+  --ui-t-subhead-2: 1rem;
+  --ui-t-subhead-3: 0.875rem;
+  --ui-t-body-1: 1.125rem;
+  --ui-t-body-1-lh: 1.65;
+  --ui-t-body-1-ls: -0.32px;
+  --ui-t-body-2: 1rem;
+  --ui-t-body-2-lh: 1.6;
+  --ui-t-body-2-ls: -0.32px;
+  --ui-t-body-3: 0.875rem;
+  --ui-t-body-3-lh: 1.5;
+  --ui-t-body-3-ls: -0.28px;
+  --ui-t-label: 0.875rem;
+  --ui-t-nav: 1rem;
+  --ui-t-number: 56px;
+  --ui-t-button: 1rem;
+  --ui-t-ui-15: 0.875rem;
+  --ui-t-ui-13: 0.8125rem;
+  --ui-t-caption: 0.8125rem;
+  --ui-t-ui-11: 0.8125rem;
+
+  --ui-tracking-tight: -0.4px;
+  --ui-tracking-normal: 0;
+  --ui-tracking-wide: 0.4px;
+  --ui-tracking-wider: 0.8px;
+  --ui-tracking-widest: 1.6px;
+
+  --ui-fs-100: 0.8125rem;
+  --ui-fs-200: 0.8125rem;
+  --ui-fs-300: 0.875rem;
+  --ui-fs-400: 0.875rem;
+  --ui-fs-500: 1rem;
+  --ui-fs-600: 1.125rem;
+  --ui-fs-700: 1.25rem;
+  --ui-fs-800: clamp(1.5rem, 2.5vw, 2rem);
+
+  /* ── Page shell ── */
+  --ui-page-max: 1440px;
+  --ui-page-inset: 24px;
+  --ui-grid-gutter: 12px;
+  --ui-tile-gutter: var(--ui-sp-9);
+  --ui-tile-min: 210px;
+  --ui-section-y: clamp(24px, 5vw, 64px);
+
+  /* ── Breakpoints ── */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-nav: 1024px;
+  --breakpoint-lg: 1180px;
+
+  /* ── Font aliases for headings ── */
+  --font-display: var(--ui-font-display);
+  --font-sans: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
+}

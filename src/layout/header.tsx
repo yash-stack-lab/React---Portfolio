@@ -1,8 +1,8 @@
-import { useCallback, useRef, useState } from "react";
-import { NavLink } from "react-router";
-import { Menu } from "lucide-react";
+import { useCallback, useRef, useState } from 'react';
+import { NavLink } from 'react-router';
+import { Menu } from 'lucide-react';
 
-import { MobileNav, Nav } from "@/layout/nav";
+import { MobileNav, Nav } from '@/layout/nav';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -13,16 +13,38 @@ export function Header() {
     triggerRef.current?.focus();
   }, []);
 
-  // MobileNav must NOT be nested in <header>: `backdrop-filter` (from
-  // backdrop-blur) creates a containing block for fixed descendants, which
-  // would shrink its inset-0 box to the 64px header instead of the viewport.
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-300 bg-paper-50/90 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-[75rem] items-center justify-between px-5 sm:px-10">
+      <header
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 40,
+          borderBottom: '1px solid var(--ui-line)',
+          background: 'color-mix(in srgb, var(--ui-surface) 92%, transparent)',
+          backdropFilter: 'blur(10px)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '75rem',
+            marginInline: 'auto',
+            display: 'flex',
+            height: 64,
+            width: '100%',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingInline: '20px',
+          }}
+        >
           <NavLink
             to="/"
-            className="font-display text-title text-ink-900 transition-colors ease-blueprint hover:text-ink-700"
+            style={{
+              fontFamily: 'var(--ui-font-display)',
+              fontSize: '1.25rem',
+              color: 'var(--ui-ink)',
+              textDecoration: 'none',
+            }}
           >
             YK
           </NavLink>
@@ -34,13 +56,30 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-900 transition-colors ease-blueprint hover:bg-ink-100 md:hidden"
+            style={{
+              display: 'inline-flex',
+              height: 40,
+              width: 40,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: 6,
+              border: 0,
+              background: 'transparent',
+              color: 'var(--ui-ink)',
+              cursor: 'pointer',
+            }}
+            className="mobile-menu-trigger"
           >
             <Menu size={22} aria-hidden="true" />
           </button>
         </div>
       </header>
       <MobileNav open={open} onClose={close} onDismiss={dismiss} />
+      <style>{`
+        @media (min-width: 900px) {
+          .mobile-menu-trigger { display: none !important; }
+        }
+      `}</style>
     </>
   );
 }

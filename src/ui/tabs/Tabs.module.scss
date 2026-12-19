@@ -1,0 +1,78 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's tabs are CHIPS, not an underlined bar: `.n09-tab` is `ds-chip` with `aria-selected`
+ * driving the primary fill — the same device the filter chip uses, and the same one `Tag` draws.
+ *
+ * Selected arrives as `data-state="active"` from Radix, set for pointer and keyboard alike, and
+ * `aria-selected` comes with it — so the styling hook and the accessible state are the same fact.
+ */
+
+.list {
+  display: flex;
+  gap: var(--ui-s-2);
+  flex-wrap: wrap;
+}
+
+.trigger {
+  @include m.touch-target;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-s-2);
+  flex: none;
+  font: inherit;
+  font-size: var(--ui-t-body-3);
+  font-weight: var(--ui-fw-regular);
+  line-height: 1;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-r-full);
+  background: var(--ui-grey-100);
+  color: var(--ui-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-dur-link) var(--ui-ease),
+    color var(--ui-dur-link) var(--ui-ease);
+
+  &:hover:not(:disabled) {
+    background: var(--ui-grey-200);
+  }
+
+  &[data-state='active'] {
+    background: var(--ui-primary);
+    color: var(--ui-white);
+
+    &:hover {
+      background: var(--ui-accent-900);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent-800) 20%, transparent);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.content {
+  padding-top: var(--ui-sp-6);
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+/* ⚠️ LOAD-BEARING. Radix hides an inactive panel with the `hidden` attribute, and the UA rule for
+   that is `display: none` at the lowest possible precedence — any class here setting `display`
+   would beat it and leave every panel on screen at once. Stating it explicitly means a later
+   `display: grid` on `.content` cannot silently break the whole component. */
+.content[hidden] {
+  display: none;
+}

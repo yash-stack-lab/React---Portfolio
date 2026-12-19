@@ -1,0 +1,88 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The title block and its actions. The parts are `Typography`, so this file carries only their
+ * placement. Mobile first: the actions sit under the title on a phone and beside it from 600px.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-s-4);
+  min-width: 0;
+
+  @include m.from(sm) {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.alignStart {
+  @include m.from(sm) {
+    align-items: flex-start;
+  }
+}
+
+/* The page's hairline: 24px of air under the title block, then the line, then 24px before content. */
+.divider {
+  padding-bottom: var(--ui-s-6);
+  margin-bottom: var(--ui-s-6);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.main {
+  min-width: 0;
+}
+
+.breadcrumb {
+  margin-bottom: var(--ui-s-2);
+}
+
+/* Space under the eyebrow only when there is one, so a plain title starts flush with the block. */
+.eyebrow {
+  margin-bottom: var(--ui-s-4);
+}
+
+.sub {
+  margin-top: var(--ui-s-2);
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-s-3);
+}
+
+/* The brand's signature device: the secondary-accent spectrum as a 3px rule. */
+.spectrum {
+  height: 3px;
+  border-radius: 2px;
+  margin: 0 0 var(--ui-s-8);
+  background: linear-gradient(
+    90deg,
+    var(--ui-primary) 0%,
+    var(--ui-accent-900) 18%,
+    var(--ui-accent-800) 40%,
+    var(--ui-accent-700) 62%,
+    var(--ui-accent-600) 82%,
+    var(--ui-accent-500) 100%
+  );
+}
+
+/* A heading inside a card, a panel or a drawer: tighter, the title a step down. */
+.compact {
+  gap: var(--ui-s-2);
+
+  .eyebrow {
+    margin-bottom: var(--ui-s-2);
+  }
+
+  .sub {
+    margin-top: var(--ui-s-1);
+  }
+}

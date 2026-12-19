@@ -10,7 +10,7 @@ export function AppLayout() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper-50 focus:px-4 focus:py-2 focus:text-ink-900"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-[var(--ui-surface)] focus:px-4 focus:py-2 focus:text-[var(--ui-ink)]"
       >
         Skip to content
       </a>

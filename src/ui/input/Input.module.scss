@@ -1,0 +1,53 @@
+@use '../../styles/mixins' as m;
+
+/* The brand's text control (`.u05-input`), which is the same rule its select and textarea use. */
+
+.root {
+  @include m.field-control;
+}
+
+.compact {
+  @include m.field-density('compact');
+}
+
+/*
+ * `size="sm"` — the box AND the type, together. `.compact` above is the older padding-only axis and
+ * is deliberately left alone: brand templates pass `density="compact"` and their text must not move.
+ */
+.sm {
+  @include m.field-size('sm');
+}
+
+/*
+ * An icon inside the field. The control takes 38px of left padding so the text starts clear of it,
+ * and the icon is `pointer-events: none` so clicking it still focuses the field rather than
+ * swallowing the click. The icon centres on the wrapper, so the wrapper must be exactly the input's
+ * height: a block (inline, it has no height of its own), never stretched by a grid or flex parent
+ * (a `FieldRow` subgrid makes it as tall as the tallest field beside it), and wrapping a block input
+ * (inline-block, it leaves room for a text descender below).
+ */
+.wrap {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: fit-content;
+  align-self: start;
+}
+
+.wrap .root {
+  display: block;
+  padding-left: 38px;
+}
+
+.icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--ui-grey-400);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
