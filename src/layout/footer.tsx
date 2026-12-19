@@ -4,7 +4,6 @@ import { ArrowUpRight } from 'lucide-react';
 
 import { NAV_ITEMS } from '@/layout/nav-items';
 import { externalLinkProps } from '@/lib/links';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { site, socials } from '@/content/site';
 
 const footerLinkStyle: CSSProperties = {
@@ -17,8 +16,6 @@ const footerLinkStyle: CSSProperties = {
 };
 
 export function Footer() {
-  const reducedMotion = useReducedMotion();
-
   return (
     <footer
       style={{
@@ -44,22 +41,15 @@ export function Footer() {
           }}
         >
           <nav aria-label="Footer">
-            <p style={eyebrowStyle}>Sitemap</p>
+            <p style={eyebrowStyle}>Pages</p>
             <ul style={listStyle}>
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <NavLink to={item.href} style={footerLinkStyle}>
-                    <span style={indexStyle}>{item.index}</span>
                     {item.label}
                   </NavLink>
                 </li>
               ))}
-              <li>
-                <NavLink to="/experience" style={footerLinkStyle}>Experience</NavLink>
-              </li>
-              <li>
-                <NavLink to="/capabilities" style={footerLinkStyle}>Capabilities</NavLink>
-              </li>
             </ul>
           </nav>
           <div>
@@ -97,42 +87,6 @@ export function Footer() {
             </a>
           </div>
         </div>
-
-        <div
-          style={{
-            marginTop: 'var(--ui-s-8)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            gap: 'var(--ui-s-4)',
-            borderTop: '1px solid rgba(255,255,255,0.2)',
-            paddingTop: 'var(--ui-s-5)',
-            fontFamily: 'var(--ui-font-mono)',
-            fontSize: 'var(--ui-t-caption)',
-            opacity: 0.8,
-          }}
-        >
-          <p style={{ margin: 0 }}>© {new Date().getFullYear()} · {site.locality}</p>
-          <button
-            type="button"
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: reducedMotion ? 'auto' : 'smooth',
-              })
-            }
-            style={{
-              background: 'none',
-              border: 0,
-              color: 'inherit',
-              font: 'inherit',
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            Back to top ↑
-          </button>
-        </div>
       </div>
     </footer>
   );
@@ -153,10 +107,4 @@ const listStyle: CSSProperties = {
   padding: 0,
   display: 'grid',
   gap: 'var(--ui-s-2)',
-};
-
-const indexStyle: CSSProperties = {
-  fontFamily: 'var(--ui-font-mono)',
-  fontSize: 'var(--ui-t-caption)',
-  opacity: 0.7,
 };

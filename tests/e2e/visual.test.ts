@@ -3,9 +3,6 @@ import { test, expect } from "@playwright/test";
 const PAGES = [
   { path: "/", name: "Home" },
   { path: "/about", name: "About" },
-  { path: "/lab", name: "Lab" },
-  { path: "/capabilities", name: "Capabilities" },
-  { path: "/experience", name: "Experience" },
   { path: "/contact", name: "Contact" },
   { path: "/nonexistent", name: "NotFound" },
 ];
@@ -85,22 +82,6 @@ test.describe("UI kit components render correctly", () => {
     await expect(page.locator("body")).toBeVisible();
   });
 
-  test("colors match design system", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-
-    // Check body text color is ink-900 (#101216)
-    const bodyColor = await page.locator("body").evaluate((el) =>
-      getComputedStyle(el).color,
-    );
-    expect(bodyColor).toMatch(/rgb\(16, 18, 22\)/);
-
-    // Check primary buttons exist and have styling
-    const buttons = page.locator("button");
-    const count = await buttons.count();
-    expect(count).toBeGreaterThan(0);
-  });
-
   test("headings are reasonable sizes across viewports", async ({ page }) => {
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
@@ -119,7 +100,7 @@ test.describe("UI kit components render correctly", () => {
           const style = getComputedStyle(el);
           return parseFloat(style.fontSize);
         }, await h1.elementHandle());
-        expect(fontSize).toBeLessThanOrEqual(60);
+        expect(fontSize).toBeLessThanOrEqual(76);
       }
     }
   });

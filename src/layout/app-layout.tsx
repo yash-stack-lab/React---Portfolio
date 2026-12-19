@@ -1,7 +1,6 @@
 import { Outlet, ScrollRestoration } from "react-router";
 
 import { BackToTop } from "@/layout/back-to-top";
-import { Breadcrumb } from "@/layout/breadcrumb";
 import { Footer } from "@/layout/footer";
 import { Header } from "@/layout/header";
 
@@ -16,7 +15,6 @@ export function AppLayout() {
       </a>
       <Header />
       <main id="main-content">
-        <Breadcrumb />
         <Outlet />
       </main>
       <Footer />

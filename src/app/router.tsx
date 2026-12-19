@@ -22,18 +22,12 @@ export const router = createBrowserRouter([
       { index: true, element: lazyPage(() => import("@/features/home")) },
       { path: "about", element: lazyPage(() => import("@/features/about")) },
       {
-        path: "experience",
-        element: lazyPage(() => import("@/features/experience")),
-      },
-      {
-        path: "capabilities",
-        element: lazyPage(() => import("@/features/capabilities")),
-      },
-      { path: "lab", element: lazyPage(() => import("@/features/lab")) },
-      {
         path: "contact",
         element: lazyPage(() => import("@/features/contact")),
       },
+      { path: "experience", element: lazyPage(() => import("@/features/about")) },
+      { path: "capabilities", element: lazyPage(() => import("@/features/about")) },
+      { path: "lab", element: lazyPage(() => import("@/features/about")) },
       { path: "*", element: lazyPage(() => import("@/features/not-found")) },
     ],
   },

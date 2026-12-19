@@ -9,9 +9,6 @@ const today = new Date().toISOString().slice(0, 10);
 const routes = [
   { path: "/", priority: "1.0" },
   { path: "/about", priority: "0.8" },
-  { path: "/experience", priority: "0.7" },
-  { path: "/capabilities", priority: "0.7" },
-  { path: "/lab", priority: "0.7" },
   { path: "/contact", priority: "0.7" },
 ];
 

@@ -2,7 +2,9 @@ import { useCallback, useRef, useState } from 'react';
 import { NavLink } from 'react-router';
 import { Menu } from 'lucide-react';
 
+import { IconButton } from '@/ui/icon-button';
 import { MobileNav, Nav } from '@/layout/nav';
+import styles from './header.module.scss';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -15,71 +17,28 @@ export function Header() {
 
   return (
     <>
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 40,
-          borderBottom: '1px solid var(--ui-line)',
-          background: 'color-mix(in srgb, var(--ui-surface) 92%, transparent)',
-          backdropFilter: 'blur(10px)',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '75rem',
-            marginInline: 'auto',
-            display: 'flex',
-            height: 64,
-            width: '100%',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingInline: '20px',
-          }}
-        >
-          <NavLink
-            to="/"
-            style={{
-              fontFamily: 'var(--ui-font-display)',
-              fontSize: '1.25rem',
-              color: 'var(--ui-ink)',
-              textDecoration: 'none',
-            }}
-          >
+      <header className={styles.header}>
+        <div className={styles.inner}>
+          <NavLink to="/" className={styles.brand ?? ""}>
             YK
           </NavLink>
           <Nav />
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-            style={{
-              display: 'inline-flex',
-              height: 40,
-              width: 40,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 6,
-              border: 0,
-              background: 'transparent',
-              color: 'var(--ui-ink)',
-              cursor: 'pointer',
-            }}
-            className="mobile-menu-trigger"
-          >
-            <Menu size={22} aria-hidden="true" />
-          </button>
+          <div className={styles.menu}>
+            <IconButton
+              ref={triggerRef}
+              label="Open menu"
+              variant="bare"
+              size="sm"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </IconButton>
+          </div>
         </div>
       </header>
       <MobileNav open={open} onClose={close} onDismiss={dismiss} />
-      <style>{`
-        @media (min-width: 900px) {
-          .mobile-menu-trigger { display: none !important; }
-        }
-      `}</style>
     </>
   );
 }
