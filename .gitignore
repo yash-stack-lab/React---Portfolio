@@ -14,3 +14,13 @@ dist/
 !.env.example
 
 ui_kit/
+
+# tests & reports
+tests/
+test-results/
+playwright-report/
+
+# internal docs & plans
+docs/
+CLEANUP_PLAN.md
+REBUILD_PLAN.md
