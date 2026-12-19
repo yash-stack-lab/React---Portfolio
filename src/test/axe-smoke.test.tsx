@@ -40,7 +40,7 @@ describe("a11y smoke", () => {
     const { container } = render(
       <MemoryRouter>
         <footer>
-          <a href="https://github.com/kashtiyash">GitHub</a>
+          <a href="https://github.com/yash-stack-lab">GitHub</a>
           <a href="https://www.linkedin.com/in/yash-kashti-23748a202/">
             LinkedIn
           </a>

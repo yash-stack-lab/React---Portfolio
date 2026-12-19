@@ -1,5 +1,4 @@
 import { NavLink } from "react-router";
-import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/ui/button";
 import { Container } from "@/ui/container";
@@ -8,7 +7,7 @@ import { Section } from "@/ui/section";
 import { Seo } from "@/layout/seo";
 import { absoluteUrl } from "@/lib/meta";
 import { profile } from "@/content/profile";
-import { site, socials } from "@/content/site";
+import { socials } from "@/content/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -106,12 +105,6 @@ export default function HomePage() {
                 aria-label="Quick details"
               >
                 <div>
-                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Based in</p>
-                  <p style={{ margin: "var(--ui-sp-2) 0 0", color: "var(--ui-ink)", fontSize: "var(--ui-t-body-2)" }}>
-                    {profile.location}
-                  </p>
-                </div>
-                <div>
                   <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Currently</p>
                   <p style={{ margin: "var(--ui-sp-2) 0 0", color: "var(--ui-ink)", fontSize: "var(--ui-t-body-2)" }}>
                     Software Engineer at Cybage
@@ -185,39 +178,6 @@ export default function HomePage() {
                   <p style={{ margin: "var(--ui-sp-2) 0 0", color: "var(--ui-ink)", fontSize: "var(--ui-t-body-2)" }}>
                     Detail-oriented, collaborative, and grounded in fundamentals
                   </p>
-                </div>
-                <div style={{ borderTop: "1px solid var(--ui-line)", paddingTop: "var(--ui-s-3)" }}>
-                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Contact</p>
-                  <a
-                    href={`mailto:${site.email}`}
-                    style={{
-                      marginTop: "var(--ui-sp-2)",
-                      display: "inline-block",
-                      color: "var(--ui-link)",
-                      fontSize: "var(--ui-t-body-2)",
-                      textDecoration: "underline",
-                      textUnderlineOffset: "3px",
-                    }}
-                  >
-                    {site.email}
-                  </a>
-                </div>
-                <div style={{ borderTop: "1px solid var(--ui-line)", paddingTop: "var(--ui-s-3)" }}>
-                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Elsewhere</p>
-                  <div style={{ marginTop: "var(--ui-sp-2)", display: "flex", gap: "var(--ui-s-4)", flexWrap: "wrap" }}>
-                    {socials.map((s) => (
-                      <a
-                        key={s.label}
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ui-link)", fontSize: "var(--ui-t-body-2)", textDecoration: "underline", textUnderlineOffset: "3px" }}
-                      >
-                        {s.label}
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>

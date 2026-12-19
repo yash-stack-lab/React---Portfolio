@@ -1,5 +1,4 @@
 import type { FormEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/ui/button";
 import { Container } from "@/ui/container";
@@ -9,8 +8,7 @@ import { SectionHeader } from "@/ui/section-header";
 import { Seo } from "@/layout/seo";
 import { Textarea } from "@/ui/textarea";
 import { Reveal } from "@/ui/reveal";
-import { externalLinkProps } from "@/lib/links";
-import { site, socials } from "@/content/site";
+import { site } from "@/content/site";
 
 export default function ContactPage() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -89,22 +87,6 @@ export default function ContactPage() {
                   >
                     {site.email}
                   </a>
-                </div>
-                <div>
-                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Elsewhere</p>
-                  <div style={{ marginTop: "var(--ui-sp-3)", display: "flex", gap: "var(--ui-s-4)", flexWrap: "wrap" }}>
-                    {socials.map((s) => (
-                      <a
-                        key={s.label}
-                        href={s.url}
-                        {...externalLinkProps()}
-                        style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ui-link)", textDecoration: "underline", textUnderlineOffset: "3px" }}
-                      >
-                        {s.label}
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>

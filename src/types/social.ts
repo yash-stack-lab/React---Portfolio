@@ -13,7 +13,7 @@ export interface SocialLink {
   platform: SocialPlatform;
   /** Profile URL, verbatim. */
   url: Url;
-  /** Username/handle without URL furniture (e.g. "kashtiyash"). */
+  /** Username/handle without URL furniture (e.g. "yash-stack-lab"). */
   handle?: string;
   /** Accessible label for the icon link (e.g. "GitHub profile"). */
   label?: string;

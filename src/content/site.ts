@@ -10,7 +10,7 @@ export const site = {
 } as const;
 
 export const socials = [
-  { platform: "github", label: "GitHub", url: "https://github.com/kashtiyash" },
+  { platform: "github", label: "GitHub", url: "https://github.com/yash-stack-lab" },
   {
     platform: "linkedin",
     label: "LinkedIn",

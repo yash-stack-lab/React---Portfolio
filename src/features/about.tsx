@@ -1,5 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
-
 import { Card } from "@/ui/card";
 import { Container } from "@/ui/container";
 import { Reveal } from "@/ui/reveal";
@@ -7,12 +5,10 @@ import { Section } from "@/ui/section";
 import { SectionHeader } from "@/ui/section-header";
 import { Tag } from "@/ui/tag";
 import { Seo } from "@/layout/seo";
-import { externalLinkProps } from "@/lib/links";
 import { certifications } from "@/content/certifications";
 import { experiences } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
-import { socials } from "@/content/site";
 
 const groupLabels: Record<string, string> = {
   language: "Languages & fundamentals",
@@ -119,29 +115,6 @@ export default function AboutPage() {
               <Detail label="Role" value={profile.roles.join(", ")} />
               <Detail label="Location" value={profile.location} />
               <Detail label="Degree" value={profile.degree} />
-              <div>
-                <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Elsewhere</p>
-                <div style={{ marginTop: "var(--ui-sp-3)", display: "flex", gap: "var(--ui-s-4)", flexWrap: "wrap" }}>
-                  {socials.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.url}
-                      {...externalLinkProps()}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6,
-                        color: "var(--ui-link)",
-                        textDecoration: "underline",
-                        textUnderlineOffset: "3px",
-                      }}
-                    >
-                      {s.label}
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </Reveal>
         </Container>
@@ -299,22 +272,13 @@ function TimelineRow({
   meta?: string | undefined;
 }) {
   return (
-    <div
-      style={{
-        display: "grid",
-        gap: "var(--ui-sp-2) var(--ui-s-4)",
-        gridTemplateColumns: "minmax(96px, 10rem) minmax(0, 1fr)",
-        alignItems: "start",
-        borderTop: "1px solid var(--ui-line)",
-        paddingTop: "var(--ui-s-3)",
-      }}
-    >
+    <div className="timeline-row">
       <p style={{ margin: 0, fontFamily: "var(--ui-font-mono)", fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>
         {period}
       </p>
       <div>
         <p style={{ margin: 0, fontSize: "var(--ui-t-body-2)", color: "var(--ui-ink)", fontWeight: 500, lineHeight: "1.4" }}>{title}</p>
-        <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-body-3)", color: "var(--ui-ink-2)" }}>{subtitle}</p>
+        <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-body-3)", color: "var(--ui-ink-2)", lineHeight: "1.5" }}>{subtitle}</p>
         {meta ? <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>{meta}</p> : null}
       </div>
     </div>

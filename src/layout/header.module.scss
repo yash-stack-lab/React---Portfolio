@@ -28,6 +28,12 @@
   text-decoration: none;
 }
 
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-s-2);
+}
+
 .menu {
   @include m.from(md) {
     display: none;

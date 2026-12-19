@@ -18,16 +18,8 @@ const footerLinkStyle: CSSProperties = {
 };
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer
-      style={{
-        borderTop: '1px solid rgba(255,255,255,0.12)',
-        background: 'var(--ui-primary)',
-        color: 'var(--ui-white)',
-      }}
-    >
+    <footer className="site-footer">
       <Container>
         <div style={{ paddingBlock: 'var(--ui-s-16)' }}>
           <div
@@ -103,22 +95,6 @@ export function Footer() {
             </div>
           </div>
 
-          <div
-            style={{
-              marginTop: 'var(--ui-s-10)',
-              paddingTop: 'var(--ui-s-4)',
-              borderTop: '1px solid rgba(255,255,255,0.12)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              gap: 'var(--ui-s-4)',
-              flexWrap: 'wrap',
-              fontSize: 'var(--ui-t-caption)',
-              color: 'rgba(255,255,255,0.68)',
-            }}
-          >
-            <p style={{ margin: 0 }}>© {year} {site.name}</p>
-            <p style={{ margin: 0 }}>Built with care.</p>
-          </div>
         </div>
       </Container>
     </footer>

@@ -35,11 +35,24 @@
         background: #fafaf7;
       }
       @media (prefers-color-scheme: dark) {
-        html {
+        html:not([data-theme="light"]) {
           background: #0b0c0e;
         }
       }
+      html[data-theme="dark"] {
+        background: #0b0c0e;
+      }
     </style>
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
