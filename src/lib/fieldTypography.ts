@@ -17,6 +17,7 @@ export type FieldTypography = string;
  * Returns CSS custom property declarations for a given field typography.
  * The portfolio doesn't use per-size type steps, so this returns an empty object.
  */
-export function fieldTypographyVars(_typography?: FieldTypography): Record<string, string> {
+export function fieldTypographyVars(typography?: FieldTypography): Record<string, string> {
+  void typography;
   return {};
 }

@@ -10,21 +10,47 @@ export default function NotFoundPage() {
     <>
       <Seo title="Not found" />
       <Section surface="white">
-        <Container width="reading">
-          <section className="py-[var(--ui-s-16)] text-center">
-            <div className="mx-auto max-w-[52ch] space-y-[var(--ui-s-6)]">
-              <p className="eyebrow text-[var(--ui-link)]">Error 404</p>
-              <h1 className="font-display text-[var(--ui-t-display-1)] leading-[102%] tracking-tight text-[var(--ui-ink)]">
-                This page wandered off.
-              </h1>
-              <p className="mt-[var(--ui-sp-4)] text-[var(--ui-t-body-l)] leading-[1.65] text-[var(--ui-ink-3)]">
-                The link may be broken, or the page moved.
-              </p>
-              <Button asChild variant="solid">
-                <NavLink to="/">Back home</NavLink>
+        <Container>
+          <div
+            style={{
+              paddingBlock: "clamp(3rem, 8vw, 8rem)",
+              maxWidth: "42rem",
+            }}
+          >
+            <p className="meta-label" style={{ margin: 0, color: "var(--ui-link)" }}>
+              Error 404
+            </p>
+            <h1
+              style={{
+                margin: "var(--ui-s-4) 0 0",
+                fontFamily: "var(--ui-font-display)",
+                fontSize: "var(--ui-t-display-2)",
+                lineHeight: "1.08",
+                letterSpacing: "-0.015em",
+                color: "var(--ui-ink)",
+              }}
+            >
+              This page wandered off.
+            </h1>
+            <p
+              style={{
+                margin: "var(--ui-s-4) 0 0",
+                maxWidth: "34rem",
+                fontSize: "var(--ui-t-body-1)",
+                lineHeight: "var(--ui-t-body-1-lh)",
+                color: "var(--ui-ink-2)",
+              }}
+            >
+              The link may be broken, or the page may have moved.
+            </p>
+            <div style={{ marginTop: "var(--ui-s-8)" }}>
+              <Button asChild variant="solid" size="lg">
+                <NavLink to="/" viewTransition>
+                  Back home
+                </NavLink>
               </Button>
             </div>
-          </section>
+          </div>
         </Container>
       </Section>
     </>

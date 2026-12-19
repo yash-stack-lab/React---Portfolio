@@ -10,7 +10,7 @@
 }
 
 .inner {
-  max-width: 75rem;
+  max-width: var(--ui-page-max);
   margin-inline: auto;
   display: flex;
   min-height: 64px;

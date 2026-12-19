@@ -47,14 +47,6 @@
   }
 }
 
-.index {
-  font-family: var(--ui-font-mono);
-  font-size: var(--ui-t-caption);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ui-ink-3);
-}
-
 .mobileList {
   margin-top: var(--ui-s-6);
   display: flex;
@@ -75,10 +67,4 @@
 
 .mobileActive {
   color: var(--ui-ink);
-}
-
-.mobileIndex {
-  font-family: var(--ui-font-mono);
-  font-size: var(--ui-t-caption);
-  color: var(--ui-ink-3);
 }

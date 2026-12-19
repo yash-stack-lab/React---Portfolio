@@ -61,8 +61,12 @@ a.root {
   transition: transform var(--ui-dur-nav) var(--ui-ease);
 }
 
-.root:hover img,
-.root:hover [data-media] {
+a.root:hover img,
+a.root:hover [data-media],
+button.root:hover img,
+button.root:hover [data-media],
+.root[data-interactive='true']:hover img,
+.root[data-interactive='true']:hover [data-media] {
   transform: scale(1.02);
 }
 
@@ -72,8 +76,12 @@ a.root {
     transition: none;
   }
 
-  .root:hover img,
-  .root:hover [data-media] {
+  a.root:hover img,
+  a.root:hover [data-media],
+  button.root:hover img,
+  button.root:hover [data-media],
+  .root[data-interactive='true']:hover img,
+  .root[data-interactive='true']:hover [data-media] {
     transform: none;
   }
 }

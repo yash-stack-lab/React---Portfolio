@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import type { ComponentType } from "react";
-import { createBrowserRouter } from "react-router";
+import { Navigate, createBrowserRouter } from "react-router";
 
 import { AppLayout } from "@/layout/app-layout";
 import { PageSkeleton } from "@/ui/skeleton";
@@ -25,9 +25,9 @@ export const router = createBrowserRouter([
         path: "contact",
         element: lazyPage(() => import("@/features/contact")),
       },
-      { path: "experience", element: lazyPage(() => import("@/features/about")) },
-      { path: "capabilities", element: lazyPage(() => import("@/features/about")) },
-      { path: "lab", element: lazyPage(() => import("@/features/about")) },
+      { path: "experience", element: <Navigate to="/about" replace /> },
+      { path: "capabilities", element: <Navigate to="/about" replace /> },
+      { path: "lab", element: <Navigate to="/about" replace /> },
       { path: "*", element: lazyPage(() => import("@/features/not-found")) },
     ],
   },

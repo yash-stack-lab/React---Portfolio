@@ -19,7 +19,7 @@ export function Header() {
     <>
       <header className={styles.header}>
         <div className={styles.inner}>
-          <NavLink to="/" className={styles.brand ?? ""}>
+          <NavLink to="/" className={styles.brand ?? ""} aria-label="Yash Kashti home">
             YK
           </NavLink>
           <Nav />

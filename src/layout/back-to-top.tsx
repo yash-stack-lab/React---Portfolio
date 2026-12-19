@@ -3,6 +3,7 @@ import { ArrowUp } from "lucide-react";
 
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
+import styles from "./back-to-top.module.scss";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -24,14 +25,9 @@ export function BackToTop() {
       onClick={() =>
         window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })
       }
-      className={cn(
-        "fixed right-6 bottom-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ui-primary)] text-[var(--ui-white)] shadow-lg transition-all duration-300",
-        visible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0",
-      )}
+      className={cn(styles.button, visible ? styles.visible : styles.hidden)}
     >
-      <ArrowUp size={18} />
+      <ArrowUp size={18} aria-hidden="true" />
     </button>
   );
 }

@@ -37,8 +37,8 @@ export interface SectionHeaderProps {
 /**
  * The head of a page or a section: breadcrumb, eyebrow, title, one-line standfirst and actions.
  *
- * `titleAs` defaults to `h1` for a page and `h2` for a compact header, but a heading level is a
- * property of the PAGE's outline, not of the component — check it rather than accepting the default.
+ * Semantic heading level is a property of the page outline, not visual size. Default to `h2` to
+ * avoid accidental multiple-H1 pages; pass `titleAs="h1"` explicitly for the primary page title.
  */
 export function SectionHeader({
   title,
@@ -55,7 +55,7 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   const role = titleType ?? (size === 'page' ? 'h2' : 'h3');
-  const tag = titleAs ?? (size === 'page' ? 'h1' : 'h2');
+  const tag = titleAs ?? 'h2';
   return (
     <>
       <header
