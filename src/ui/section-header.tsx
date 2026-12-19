@@ -57,7 +57,10 @@ export function SectionHeader({
     "font-display text-[var(--ui-ink)] text-wrap-balance",
     role === "display-3" &&
       "text-[var(--ui-t-display-3)] leading-[110%] tracking-[-0.015em] uppercase",
-    role === "h2" && size === "page" && "text-[var(--ui-t-display-2)] leading-[110%]",
+    // Page headers use headline size, not display size — display is for landing-page mastheads only.
+    role === "h2" && size === "page"
+      ? "text-[var(--ui-t-headline-1)] leading-[1.3] sm:text-[var(--ui-t-headline-2)]"
+      : null,
     role === "h3" && size === "page" && "text-[var(--ui-t-title)] leading-[1.3]",
     size === "compact" && "text-[var(--ui-t-title)] leading-[1.3]",
   );
