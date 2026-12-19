@@ -8,22 +8,22 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { site, socials } from "@/content/site";
 
 const footerLinkClass =
-  "inline-flex items-baseline gap-2 text-body-s text-paper-50 transition-colors ease-blueprint hover:text-accent-contrast dark:text-ink-1000";
+  "inline-flex items-baseline gap-[var(--ui-sp-2)] text-[var(--ui-t-body-s)] text-[var(--ui-white)] transition-colors ease-blueprint hover:text-[var(--ui-accent-contrast-strong)] dark:text-[var(--ui-ink-1000)]";
 
 export function Footer() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <footer className="border-t border-transparent bg-ink-900 text-paper-50 dark:border-hairline dark:bg-surface dark:text-ink-1000">
-      <div className="mx-auto w-full max-w-[75rem] px-5 py-16 sm:px-10 sm:py-24">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="border-t border-transparent bg-[var(--ui-primary)] text-[var(--ui-white)] dark:border-[var(--ui-line)] dark:bg-[var(--ui-surface)] dark:text-[var(--ui-ink)]">
+      <div className="mx-auto w-full max-w-[var(--ui-page-max)] px-[var(--ui-page-inset)] py-[var(--ui-s-12)] sm:px-[var(--ui-s-10)] sm:py-[var(--ui-s-16)]">
+        <div className="grid gap-[var(--ui-s-8)] sm:grid-cols-2 lg:grid-cols-3">
           <nav aria-label="Footer">
-            <p className="eyebrow text-muted-on-ink">Sitemap</p>
-            <ul className="mt-4 space-y-2">
+            <p className="eyebrow text-[var(--ui-muted-on-ink)]">Sitemap</p>
+            <ul className="mt-[var(--ui-s-4)] space-y-[var(--ui-s-2)]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <NavLink to={item.href} className={footerLinkClass}>
-                    <span className="font-mono text-caption text-muted-on-ink transition-colors ease-blueprint">
+                    <span className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-muted-on-ink)] transition-colors ease-blueprint">
                       {item.index}
                     </span>
                     {item.label}
@@ -43,21 +43,21 @@ export function Footer() {
             </ul>
           </nav>
           <div>
-            <p className="eyebrow text-muted-on-ink">Connect</p>
-            <ul className="mt-4 space-y-2">
+            <p className="eyebrow text-[var(--ui-muted-on-ink)]">Connect</p>
+            <ul className="mt-[var(--ui-s-4)] space-y-[var(--ui-s-2)]">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.url}
                     {...externalLinkProps()}
-                    className="group inline-flex items-center gap-2 text-body-s text-paper-50 transition-colors ease-blueprint hover:text-accent-contrast dark:text-ink-1000"
+                    className="group inline-flex items-center gap-[var(--ui-sp-2)] text-[var(--ui-t-body-s)] text-[var(--ui-white)] transition-colors ease-blueprint hover:text-[var(--ui-accent-contrast-strong)] dark:text-[var(--ui-ink-1000)]"
                   >
                     {s.label}
                     <ArrowUpRight
                       size={14}
                       className={cn(
-                        "text-muted-on-ink transition-colors ease-blueprint",
-                        "group-hover:text-accent-contrast",
+                        "text-[var(--ui-muted-on-ink)] transition-colors ease-blueprint",
+                        "group-hover:text-[var(--ui-accent-contrast-strong)]",
                       )}
                     />
                   </a>
@@ -66,20 +66,20 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-muted-on-ink">Direct</p>
+            <p className="eyebrow text-[var(--ui-muted-on-ink)]">Direct</p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-block font-display text-title text-paper-50 underline decoration-paper-50/40 underline-offset-4 transition-colors ease-blueprint hover:decoration-paper-50 dark:text-ink-1000 dark:decoration-ink-1000/40 dark:hover:decoration-ink-1000"
+              className="mt-[var(--ui-s-4)] inline-block font-display text-[var(--ui-t-title)] text-[var(--ui-white)] underline decoration-[var(--ui-white)]/40 underline-offset-4 transition-colors ease-blueprint hover:decoration-[var(--ui-white)] dark:text-[var(--ui-ink)] dark:decoration-[var(--ui-ink)]/40 dark:hover:decoration-[var(--ui-ink)]"
             >
               {site.email}
             </a>
           </div>
         </div>
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-paper-50/15 pt-6 font-mono text-caption text-muted-on-ink sm:flex-row dark:border-hairline">
+        <div className="mt-[var(--ui-s-8)] flex flex-col justify-between gap-[var(--ui-s-4)] border-t border-[var(--ui-white)]/15 pt-[var(--ui-s-5)] font-mono text-[var(--ui-t-caption)] text-[var(--ui-muted-on-ink)] sm:flex-row dark:border-[var(--ui-line)]">
           <p>
             © {new Date().getFullYear()} · {site.locality}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-[var(--ui-s-4)] gap-y-[var(--ui-sp-1)]">
             <button
               type="button"
               onClick={() =>
@@ -88,7 +88,7 @@ export function Footer() {
                   behavior: reducedMotion ? "auto" : "smooth",
                 })
               }
-              className="transition-colors ease-blueprint hover:text-accent-contrast"
+              className="transition-colors ease-blueprint hover:text-[var(--ui-accent-contrast-strong)]"
             >
               Back to top ↑
             </button>

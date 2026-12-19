@@ -3,7 +3,9 @@ import { NavLink } from "react-router";
 import { PageShell } from "@/layout/page-shell";
 import { Seo } from "@/layout/seo";
 import { Reveal } from "@/ui/reveal";
-import { SectionHeading } from "@/ui/section-heading";
+import { Section } from "@/ui/section";
+import { SectionHeader } from "@/ui/section-header";
+import { Container } from "@/ui/container";
 import { Tag } from "@/ui/tag";
 import { skills } from "@/content/skills";
 
@@ -29,49 +31,61 @@ export default function CapabilitiesPage() {
 
   return (
     <>
-<Seo
+      <Seo
         title="Capabilities"
         description="Languages, frameworks and tools I work with."
         path="/capabilities"
       />
       <PageShell>
-        <section className="pb-20 pt-8 sm:pb-28 sm:pt-10">
-          <SectionHeading
-            as="h1"
-            eyebrow="Stack"
-            title="Capabilities"
-            description="Technologies and tools I work with."
-          />
-        </section>
+        <Section surface="white">
+          <Container width="reading">
+            <section className="pb-[var(--ui-s-12)] pt-[var(--ui-s-5)] sm:pb-[var(--ui-s-16)] sm:pt-[var(--ui-s-6)]">
+              <SectionHeader
+                titleAs="h1"
+                eyebrow="Stack"
+                title="Capabilities"
+                sub="Technologies and tools I work with."
+              />
+            </section>
+          </Container>
+        </Section>
 
         <Reveal>
-          <div className="space-y-12">
-            {grouped.map((group) => (
-              <div key={group.key}>
-                <h2 className="eyebrow text-accent">{group.label}</h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <Tag key={skill.name}>{skill.name}</Tag>
-                  ))}
-                </div>
+          <Section surface="subtle">
+            <Container width="reading">
+              <div className="space-y-[var(--ui-s-8)]">
+                {grouped.map((group) => (
+                  <div key={group.key}>
+                    <h2 className="eyebrow text-[var(--ui-link)]">{group.label}</h2>
+                    <div className="mt-[var(--ui-s-3)] flex flex-wrap gap-[var(--ui-sp-3)]">
+                      {group.items.map((skill) => (
+                        <Tag key={skill.name}>{skill.name}</Tag>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </Container>
+          </Section>
         </Reveal>
 
         <Reveal>
-          <section className="mt-12 border-t border-ink-100 py-12">
-            <p className="font-mono text-caption text-ink-500">
-              See the full education and credential records in{" "}
-              <NavLink
-                to="/experience"
-                className="underline decoration-ink-300 underline-offset-4 transition-colors ease-blueprint hover:text-ink-900 hover:decoration-ink-900"
-              >
-                Experience
-              </NavLink>
-              .
-            </p>
-          </section>
+          <Section surface="white">
+            <Container width="reading">
+              <section className="mt-[var(--ui-s-8)] border-t border-[var(--ui-line)] py-[var(--ui-s-6)]">
+                <p className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                  See the full education and credential records in{" "}
+                  <NavLink
+                    to="/experience"
+                    className="underline decoration-[var(--ui-ink-3)] underline-offset-4 transition-colors ease-blueprint hover:text-[var(--ui-ink)] hover:decoration-[var(--ui-ink)]"
+                  >
+                    Experience
+                  </NavLink>
+                  .
+                </p>
+              </section>
+            </Container>
+          </Section>
         </Reveal>
       </PageShell>
     </>

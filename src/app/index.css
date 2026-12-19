@@ -45,6 +45,12 @@
     }
   }
 
+  @keyframes toast-progress {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
   body {
     background-color: var(--color-paper-50);
     color: var(--color-ink-900);

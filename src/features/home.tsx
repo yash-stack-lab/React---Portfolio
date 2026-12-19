@@ -1,9 +1,12 @@
 import { NavLink } from "react-router";
 
 import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Container } from "@/ui/container";
 import { PageShell } from "@/layout/page-shell";
 import { Reveal } from "@/ui/reveal";
-import { SectionHeading } from "@/ui/section-heading";
+import { Section } from "@/ui/section";
+import { SectionHeader } from "@/ui/section-header";
 import { Seo } from "@/layout/seo";
 import { Tag } from "@/ui/tag";
 import { SocialIcon } from "@/ui/icons";
@@ -14,9 +17,6 @@ import { experiences } from "@/content/experience";
 import { experiments } from "@/content/lab";
 import { skills } from "@/content/skills";
 import { site, socials } from "@/content/site";
-
-const textLinkClass =
-  "font-mono text-caption text-ink-500 transition-colors ease-blueprint hover:text-ink-900";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -43,72 +43,78 @@ export default function HomePage() {
         jsonLd={[personJsonLd]}
       />
       <PageShell>
-        <section className="py-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <div className="max-w-[52ch] space-y-8">
-                <Reveal>
-                  <p className="eyebrow text-accent">
-                    {profile.roles.join(" · ")}
-                  </p>
-                </Reveal>
-                <Reveal delay={80}>
-                  <h1 className="font-display text-display-xl text-ink-900">
-                    {profile.name}
-                  </h1>
-                </Reveal>
-                <Reveal delay={160}>
-                  <p className="max-w-[42ch] sm:max-w-[48ch] text-body-l text-ink-700">
-                    {profile.tagline}
-                  </p>
-                </Reveal>
-                <Reveal delay={260}>
-                  <div className="flex flex-wrap gap-4 pt-4">
-                    <Button asChild size="lg" variant="primary">
-                      <NavLink to="/contact" prefetch="intent" viewTransition>
-                        Get in touch
-                      </NavLink>
-                    </Button>
-                  </div>
-                </Reveal>
+        {/* Hero — white section */}
+        <Section surface="white">
+          <Container width="reading">
+            <Reveal>
+              <div className="space-y-[var(--ui-s-5)]">
+                <p className="eyebrow text-[var(--ui-link)]">
+                  {profile.roles.join(" · ")}
+                </p>
+                <h1 className="font-display text-[var(--ui-t-display-1)] leading-[102%] tracking-tight text-[var(--ui-ink)]">
+                  {profile.name}
+                </h1>
+                <p className="mt-[var(--ui-sp-4)] max-w-[42ch] text-[var(--ui-t-body-1)] leading-[1.65] text-[var(--ui-ink-3)]">
+                  {profile.tagline}
+                </p>
+                <div className="mt-[var(--ui-s-5)] flex flex-wrap gap-[var(--ui-sp-5)]">
+                  <Button asChild size="lg" variant="solid">
+                    <NavLink to="/contact" prefetch="intent" viewTransition>
+                      Get in touch
+                    </NavLink>
+                  </Button>
+                </div>
               </div>
-            </div>
+            </Reveal>
+          </Container>
+        </Section>
 
-            <Reveal delay={140} className="lg:col-span-5">
-              <aside className="relative h-full overflow-hidden rounded-lg border border-ink-100 bg-surface shadow-1">
+        {/* Currently aside — subtle band */}
+        <Section surface="subtle">
+          <Container width="reading">
+            <Reveal delay={140}>
+              <aside className="relative h-full overflow-hidden rounded-[var(--ui-r-md)] border border-[var(--ui-line)] bg-[var(--ui-surface)] shadow-sm">
                 <div className="dot-grid absolute inset-0 opacity-60" aria-hidden="true" />
-                <div className="relative flex h-full flex-col p-7 sm:p-9">
-                  <p className="font-mono text-eyebrow uppercase tracking-[0.12em] text-ink-500">
+                <div className="relative flex h-full flex-col p-[var(--ui-s-6)] sm:p-[var(--ui-s-8)]">
+                  <p className="font-mono text-[var(--ui-t-eyebrow)] uppercase tracking-[var(--ui-tracking-widest)] text-[var(--ui-link)]">
                     Currently
                   </p>
-                  <p className="mt-3 text-body-l font-medium text-ink-900">
+                  <p className="mt-[var(--ui-sp-4)] text-[var(--ui-t-headline-3)] font-medium text-[var(--ui-ink)]">
                     Software Engineer at Cybage
                   </p>
-                  <dl className="mt-6 space-y-0 divide-y divide-ink-100 border-y border-ink-100">
-                    <div className="flex items-baseline justify-between gap-4 py-3">
-                      <dt className="font-mono text-caption text-ink-500">Based in</dt>
-                      <dd className="text-right text-body text-ink-900">{site.locality}</dd>
+                  <dl className="mt-[var(--ui-s-5)] space-y-0 divide-y divide-[var(--ui-line)] border-y border-[var(--ui-line)]">
+                    <div className="flex items-baseline justify-between gap-[var(--ui-s-4)] py-[var(--ui-sp-5)]">
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                        Based in
+                      </dt>
+                      <dd className="text-right text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        {site.locality}
+                      </dd>
                     </div>
-                    <div className="flex items-baseline justify-between gap-4 py-3">
-                      <dt className="font-mono text-caption text-ink-500">Degree</dt>
-                      <dd className="text-right text-body text-ink-900">{profile.degree}</dd>
+                    <div className="flex items-baseline justify-between gap-[var(--ui-s-4)] py-[var(--ui-sp-5)]">
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                        Degree
+                      </dt>
+                      <dd className="text-right text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        {profile.degree}
+                      </dd>
                     </div>
                   </dl>
-                  <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                  <div className="mt-auto flex items-center justify-between gap-[var(--ui-s-4)] pt-[var(--ui-s-5)]">
                     <a
                       href={`mailto:${site.email}`}
-                      className="font-mono text-caption text-accent underline decoration-accent/40 underline-offset-4 transition-colors ease-blueprint hover:decoration-accent"
+                      className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-link)] underline decoration-[var(--ui-link)]/40 underline-offset-4 transition-colors ease-blueprint hover:decoration-[var(--ui-link)]"
                     >
                       {site.email}
                     </a>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-[var(--ui-sp-2)]">
                       {socials.map((s) => (
                         <a
                           key={s.label}
                           href={s.url}
                           {...externalLinkProps()}
                           aria-label={`${s.label} (opens in new tab)`}
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-500 transition-colors ease-blueprint hover:bg-ink-100 hover:text-ink-900"
+                          className="inline-flex h-[var(--ui-control-h-md)] w-[var(--ui-control-h-md)] items-center justify-center rounded-[var(--ui-r-full)] text-[var(--ui-ink-3)] transition-colors ease-blueprint hover:bg-[var(--ui-line-soft)] hover:text-[var(--ui-ink)]"
                         >
                           <span className="sr-only">{s.label}</span>
                           <SocialIcon
@@ -123,121 +129,131 @@ export default function HomePage() {
                 </div>
               </aside>
             </Reveal>
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <Reveal>
-          <section className="py-24 sm:py-32">
-            <SectionHeading
-              eyebrow="What I work with"
-              title="Capabilities"
-              description="Languages, frameworks and tools I use to build things."
-            />
-            <div className="mt-8 flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <Tag key={skill.name} className="px-4 py-1.5 text-ink-500">
-                  {skill.name}
-                </Tag>
-              ))}
-            </div>
-            <div className="mt-8 flex items-center gap-4 border-t border-ink-100 pt-4">
-              <span className="font-mono text-caption text-ink-500">
-                {skills.length} technologies
-              </span>
-              <NavLink
-                to="/capabilities"
-                viewTransition
-                className={textLinkClass}
-              >
-                Full detail →
-              </NavLink>
-            </div>
-          </section>
-        </Reveal>
-
-        {/* Lab renders only when experiments exist (content-honesty rule — design-system §12). */}
-        {experiments.length > 0 ? (
-          <Reveal>
-            <section className="py-24 sm:py-32">
-              <SectionHeading
-                eyebrow="Lab"
-                title="Small experiments"
-                description="A workspace for small experiments."
-              />
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {experiments.slice(0, 3).map((exp) => (
-                  <div
-                    key={exp.title}
-                    className="rounded-md border border-ink-100 p-6"
+        {/* Capabilities — subtle band */}
+        <Section surface="subtle">
+          <Container>
+            <Reveal>
+              <div className="space-y-[var(--ui-s-8)]">
+                <SectionHeader
+                  eyebrow="What I work with"
+                  title="Capabilities"
+                  sub="Languages, frameworks and tools I use to build things."
+                />
+                <div className="mt-[var(--ui-s-6)] flex flex-wrap gap-[var(--ui-sp-3)]">
+                  {skills.map((skill) => (
+                    <Tag key={skill.name} className="px-[var(--ui-sp-3)] py-[var(--ui-sp-1)] text-[var(--ui-t-caption)]">
+                      {skill.name}
+                    </Tag>
+                  ))}
+                </div>
+                <div className="mt-[var(--ui-s-6)] flex items-center gap-[var(--ui-s-4)] border-t border-[var(--ui-line)] pt-[var(--ui-s-4)]">
+                  <span className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                    {skills.length} technologies
+                  </span>
+                  <NavLink
+                    to="/capabilities"
+                    viewTransition
+                    className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)] transition-colors ease-blueprint hover:text-[var(--ui-ink)]"
                   >
-                    <p className="font-mono text-caption text-ink-500">
-                      {exp.date}
-                    </p>
-                    <p className="mt-2 text-body text-ink-900">{exp.title}</p>
-                    <p className="mt-1 font-mono text-caption text-ink-500">
-                      {exp.status}
-                    </p>
-                  </div>
-                ))}
+                    Full detail →
+                  </NavLink>
+                </div>
               </div>
-              <div className="mt-6">
-                <NavLink to="/lab" viewTransition className={textLinkClass}>
-                  View all →
-                </NavLink>
-              </div>
-            </section>
-          </Reveal>
-        ) : null}
+            </Reveal>
+          </Container>
+        </Section>
 
-        <Reveal>
-          <section className="py-24 sm:py-32">
-            <SectionHeading
-              eyebrow="Journey"
-              title="How I got here"
-            />
-            <div className="mt-10 space-y-6">
-              {experiences.map((exp) => (
-                <div
-                  key={exp.period}
-                  className="grid gap-2 border-l-2 border-ink-100 pl-6 sm:grid-cols-[10rem_1fr] sm:gap-6"
-                >
-                  <p className="font-mono text-caption text-ink-500">
-                    {exp.period}
-                  </p>
-                  <div>
-                    <p className="text-body-l text-ink-900">
-                      {"degree" in exp
-                        ? exp.degree
-                        : `${exp.role} — ${exp.organization}`}
-                    </p>
-                    <p className="mt-1 font-mono text-caption text-ink-500">
-                      {"institution" in exp
-                        ? exp.institution
-                        : exp.organization}
-                    </p>
-                    {exp.location ? (
-                      <p className="mt-1 font-mono text-caption text-ink-500">
-                        {exp.location}
-                      </p>
-                    ) : null}
+        {/* Lab — white section */}
+        {experiments.length > 0 ? (
+          <Section surface="white">
+            <Container>
+              <Reveal>
+                <div className="space-y-[var(--ui-s-8)]">
+                  <SectionHeader
+                    eyebrow="Lab"
+                    title="Small experiments"
+                    sub="A workspace for small experiments."
+                  />
+                  <div className="mt-[var(--ui-s-6)] grid gap-[var(--ui-s-6)] sm:grid-cols-2 lg:grid-cols-3">
+                    {experiments.slice(0, 3).map((exp) => (
+                      <Card key={exp.title} variant="boxed" padding="md">
+                        <p className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                          {exp.date}
+                        </p>
+                        <p className="mt-[var(--ui-sp-3)] text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                          {exp.title}
+                        </p>
+                        <p className="mt-[var(--ui-sp-1)] font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                          {exp.status}
+                        </p>
+                      </Card>
+                    ))}
+                  </div>
+                  <div className="mt-[var(--ui-s-4)]">
+                    <NavLink to="/lab" viewTransition className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)] transition-colors ease-blueprint hover:text-[var(--ui-ink)]">
+                      View all →
+                    </NavLink>
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="mt-8 flex items-center gap-4 border-t border-ink-100 pt-4">
-              <span className="font-mono text-caption text-ink-500">
-                {experiences.length} milestones
-              </span>
-              <NavLink
-                to="/experience"
-                viewTransition
-                className={textLinkClass}
-              >
-                Full timeline →
-              </NavLink>
-            </div>
-          </section>
-        </Reveal>
+              </Reveal>
+            </Container>
+          </Section>
+        ) : null}
+
+        {/* Journey — subtle band */}
+        <Section surface="subtle">
+          <Container>
+            <Reveal>
+              <div className="space-y-[var(--ui-s-8)]">
+                <SectionHeader eyebrow="Journey" title="How I got here" />
+                <div className="mt-[var(--ui-s-6)] space-y-[var(--ui-s-6)]">
+                  {experiences.map((exp) => (
+                    <div
+                      key={exp.period}
+                      className="grid gap-[var(--ui-sp-3)] border-l-[2px] border-l-[var(--ui-line)] pl-[var(--ui-s-4)] sm:grid-cols-[12rem_1fr] sm:gap-[var(--ui-s-5)]"
+                    >
+                      <p className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                        {exp.period}
+                      </p>
+                      <div>
+                        <p className="text-[var(--ui-t-body-l)] text-[var(--ui-ink)]">
+                          {"degree" in exp
+                            ? exp.degree
+                            : `${exp.role} — ${exp.organization}`}
+                        </p>
+                        <p className="mt-[var(--ui-sp-1)] font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                          {"institution" in exp
+                            ? exp.institution
+                            : exp.organization}
+                        </p>
+                        {exp.location ? (
+                          <p className="mt-[var(--ui-sp-1)] font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                            {exp.location}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-[var(--ui-s-6)] flex items-center gap-[var(--ui-s-4)] border-t border-[var(--ui-line)] pt-[var(--ui-s-4)]">
+                  <span className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                    {experiences.length} milestones
+                  </span>
+                  <NavLink
+                    to="/experience"
+                    viewTransition
+                    className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)] transition-colors ease-blueprint hover:text-[var(--ui-ink)]"
+                  >
+                    Full timeline →
+                  </NavLink>
+                </div>
+              </div>
+            </Reveal>
+          </Container>
+        </Section>
       </PageShell>
     </>
   );

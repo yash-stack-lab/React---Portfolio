@@ -2,9 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 import { NavLink } from "react-router";
 
 import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Container } from "@/ui/container";
 import { PageShell } from "@/layout/page-shell";
 import { Reveal } from "@/ui/reveal";
-import { SectionHeading } from "@/ui/section-heading";
+import { Section } from "@/ui/section";
+import { SectionHeader } from "@/ui/section-header";
 import { Seo } from "@/layout/seo";
 import { externalLinkProps } from "@/lib/links";
 import { profile } from "@/content/profile";
@@ -19,124 +22,142 @@ export default function AboutPage() {
         path="/about"
       />
       <PageShell>
-        <section className="pb-20 pt-8 sm:pb-28 sm:pt-10">
-          <SectionHeading
-            as="h1"
-            eyebrow="About / 02"
-            title="About"
-          />
-        </section>
+        <Section surface="white">
+          <Container width="reading">
+            <section className="pb-[var(--ui-s-12)] pt-[var(--ui-s-5)] sm:pb-[var(--ui-s-16)] sm:pt-[var(--ui-s-6)]">
+              <SectionHeader
+                titleAs="h1"
+                eyebrow="About / 02"
+                title="About"
+              />
+            </section>
+          </Container>
+        </Section>
 
         <Reveal>
-          <section className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <div>
-              <p className="eyebrow text-accent">Who I am</p>
-              <div className="mt-5 space-y-4">
-                {profile.bio.map((paragraph, i) => (
-                  <p key={i} className="max-w-[52ch] text-body-l text-ink-500">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
+          <Section surface="subtle">
+            <Container width="reading">
+              <section className="grid gap-[var(--ui-s-8)] lg:grid-cols-[1fr_1.1fr] lg:gap-[var(--ui-s-10)]">
+                <div>
+                  <p className="eyebrow text-[var(--ui-link)]">Who I am</p>
+                  <div className="mt-[var(--ui-s-4)] space-y-[var(--ui-s-4)]">
+                    {profile.bio.map((paragraph, i) => (
+                      <p key={i} className="max-w-[52ch] text-[var(--ui-t-body-l)] leading-[1.65] text-[var(--ui-ink-3)]">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
 
-            <aside className="h-fit rounded-lg border border-ink-100 bg-surface p-6 shadow-1 sm:p-8">
-              <p className="eyebrow text-accent">Profile</p>
-              <dl className="mt-5 space-y-4">
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Role</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.roles.join(", ")}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.location}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Email</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="underline decoration-ink-300 underline-offset-4 transition-colors ease-blueprint hover:text-accent hover:decoration-accent"
+                <aside className="h-fit rounded-[var(--ui-r-md)] border border-[var(--ui-line)] bg-[var(--ui-surface)] p-[var(--ui-s-5)] shadow-sm sm:p-[var(--ui-s-6)]">
+                  <p className="eyebrow text-[var(--ui-link)]">Profile</p>
+                  <dl className="mt-[var(--ui-s-5)] space-y-[var(--ui-s-4)]">
+                    <div>
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">Role</dt>
+                      <dd className="mt-[var(--ui-sp-1)] text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        {profile.roles.join(", ")}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                        Location
+                      </dt>
+                      <dd className="mt-[var(--ui-sp-1)] text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        {profile.location}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">Email</dt>
+                      <dd className="mt-[var(--ui-sp-1)] text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        <a
+                          href={`mailto:${profile.email}`}
+                          className="underline decoration-[var(--ui-ink-3)] underline-offset-4 transition-colors ease-blueprint hover:text-[var(--ui-accent)] hover:decoration-[var(--ui-accent)]"
+                        >
+                          {profile.email}
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">Degree</dt>
+                      <dd className="mt-[var(--ui-sp-1)] text-[var(--ui-t-body)] text-[var(--ui-ink)]">
+                        {profile.degree}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-[var(--ui-s-6)] border-t border-[var(--ui-line)] pt-[var(--ui-s-4)]">
+                    <p className="font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">Elsewhere</p>
+                    <ul className="mt-[var(--ui-s-3)] space-y-[var(--ui-s-2)]">
+                      {socials.map((s) => (
+                        <li key={s.label}>
+                          <a
+                            href={s.url}
+                            {...externalLinkProps()}
+                            className="group inline-flex items-center gap-[var(--ui-s-2)] text-[var(--ui-t-body)] text-[var(--ui-ink)] transition-colors ease-blueprint hover:text-[var(--ui-accent)]"
+                          >
+                            {s.label}
+                            <ArrowUpRight
+                              size={14}
+                              aria-hidden="true"
+                              className="text-[var(--ui-ink-3)] transition-colors ease-blueprint group-hover:text-[var(--ui-accent)]"
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </aside>
+              </section>
+            </Container>
+          </Section>
+        </Reveal>
+
+        <Reveal>
+          <Section surface="white">
+            <Container width="reading">
+              <section className="py-[var(--ui-section-y)]">
+                <SectionHeader
+                  eyebrow="Philosophy"
+                  title="How I think"
+                />
+                <div className="mt-[var(--ui-s-8)] grid gap-[var(--ui-s-6)] sm:grid-cols-2">
+                  {profile.principles.map((p, i) => (
+                    <Card
+                      key={i}
+                      variant="boxed"
+                      padding="md"
+                      className="transition ease-blueprint hover:border-[var(--ui-ink-3)] hover:shadow-sm"
                     >
-                      {profile.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Degree</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.degree}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-6 border-t border-ink-100 pt-5">
-                <p className="font-mono text-caption text-ink-500">Elsewhere</p>
-                <ul className="mt-3 space-y-2">
-                  {socials.map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={s.url}
-                        {...externalLinkProps()}
-                        className="group inline-flex items-center gap-2 text-body text-ink-900 transition-colors ease-blueprint hover:text-accent"
-                      >
-                        {s.label}
-                        <ArrowUpRight
-                          size={14}
-                          aria-hidden="true"
-                          className="text-ink-500 transition-colors ease-blueprint group-hover:text-accent"
-                        />
-                      </a>
-                    </li>
+                      <p className="font-display text-[var(--ui-t-title)] text-[var(--ui-ink)]">
+                        {p.statement}
+                      </p>
+                      <p className="mt-[var(--ui-s-3)] font-mono text-[var(--ui-t-caption)] text-[var(--ui-ink-3)]">
+                        from: {p.source}
+                      </p>
+                    </Card>
                   ))}
-                </ul>
-              </div>
-            </aside>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="py-24 sm:py-32">
-            <SectionHeading
-              eyebrow="Philosophy"
-              title="How I think"
-            />
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              {profile.principles.map((p, i) => (
-                <div
-                  key={i}
-                  className="rounded-lg border border-ink-100 p-6 transition ease-blueprint hover:border-ink-300 hover:shadow-2"
-                >
-                  <p className="font-display text-title text-ink-900">
-                    {p.statement}
-                  </p>
-                  <p className="mt-3 font-mono text-caption text-ink-500">
-                    from: {p.source}
-                  </p>
                 </div>
-              ))}
-            </div>
-          </section>
+              </section>
+            </Container>
+          </Section>
         </Reveal>
 
         <Reveal>
-          <section className="flex flex-wrap gap-4 border-t border-ink-100 py-24 sm:py-32">
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/experience">Experience</NavLink>
-            </Button>
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/capabilities">Capabilities</NavLink>
-            </Button>
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/contact">Contact</NavLink>
-            </Button>
-          </section>
+          <Section surface="subtle">
+            <Container width="reading">
+              <section className="flex flex-wrap gap-[var(--ui-s-4)] border-t border-[var(--ui-line)] py-[var(--ui-section-y)]">
+                <Button asChild size="lg" variant="ghost">
+                  <NavLink to="/experience">Experience</NavLink>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <NavLink to="/capabilities">Capabilities</NavLink>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <NavLink to="/contact">Contact</NavLink>
+                </Button>
+              </section>
+            </Container>
+          </Section>
         </Reveal>
       </PageShell>
     </>

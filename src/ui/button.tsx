@@ -1,38 +1,39 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { cloneElement, forwardRef, isValidElement, type ReactElement, type ReactNode } from "react";
 import type { ComponentProps } from "react";
+import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /**
- * Button (§8) — two solid styles + one text style. Sentence case, never caps.
- * Minimum 44×44px touch target on every size.
+ * Button — UI kit design, rewritten for the portfolio.
  *
- * - `primary` — the ONLY filled call-to-action per view ("Get in touch").
- * - `ghost`   — secondary actions: transparent, hairline border.
- * - `link`    — inline text-link style: accent, underline grows on hover.
- *
- * AsChild is supported for wrapping NavLink/a (react-router v8 / react 19).
- * The arrow glyph for link CTAs is NOT drawn here — the CTA arrow belongs to
- * the Link primitive; Button stays a boxed control per §8.
+ * Uses the kit's `--ui-*` tokens so it matches the UI kit exactly:
+ * solid primary, outline, ghost, bare, text, danger variants;
+ * sm/md/lg/xs sizes shared with form controls; iconBefore/iconAfter;
+ * loading spinner; asChild.
  */
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md font-medium transition duration-150 ease-blueprint disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-[var(--ui-r-md)] font-medium transition-colors duration-150 ease-blueprint disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary:
-          "border border-ink-900 bg-ink-900 text-paper-50 hover:-translate-y-px hover:bg-ink-700 hover:shadow-2",
-        ghost:
-          "border border-ink-300 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-paper-100",
-        link: "relative min-h-0 rounded-none border-none bg-transparent p-0 text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 after:ease-blueprint hover:text-accent-strong hover:after:scale-x-100",
+        solid: "bg-[var(--ui-primary)] text-[var(--ui-white)] border border-transparent hover:bg-[var(--ui-accent-900)]",
+        outline: "border-[var(--ui-primary)] text-[var(--ui-primary)] bg-transparent hover:bg-[var(--ui-primary)] hover:text-[var(--ui-white)]",
+        ghost: "border-[var(--ui-line)] bg-transparent text-[var(--ui-ink)] hover:border-[var(--ui-primary)] hover:bg-[var(--ui-wash)]",
+        bare: "border border-transparent bg-transparent text-[var(--ui-ink)] hover:bg-[var(--ui-wash)]",
+        text: "border-none bg-transparent text-[var(--ui-link)] hover:text-[var(--ui-accent-900)]",
+        danger: "bg-[var(--ui-red)] text-[var(--ui-white)] border border-transparent hover:bg-[var(--ui-red-dark)]",
       },
       size: {
-        md: "px-6",
-        lg: "h-12 px-8",
+        xs: `h-[var(--ui-control-h-sm)] px-3 text-[var(--ui-t-ui-13)] min-w-[var(--ui-control-h-sm)] justify-center`,
+        sm: `h-[var(--ui-control-h-sm)] px-4 text-[var(--ui-t-ui-15)]`,
+        md: `h-[var(--ui-control-h-md)] px-5 text-[var(--ui-t-button)]`,
+        lg: `h-[var(--ui-control-h-lg)] px-8 text-[var(--ui-t-button)]`,
       },
     },
     defaultVariants: {
-      variant: "primary",
+      variant: "solid",
       size: "md",
     },
   },
@@ -42,28 +43,82 @@ export interface ButtonProps
   extends ComponentProps<"button">,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  /** Icon rendered before the label; inherits the button's colour. */
+  iconBefore?: ReactNode;
+  /**
+   * Icon rendered after the label. Gets a 3px right nudge on hover — the
+   * affordance that says "this goes somewhere".
+   */
+  iconAfter?: ReactNode;
+  /** Shows a spinner in place of the leading icon and disables the button. */
+  loading?: boolean;
 }
 
-export function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  ...props
-}: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    className,
+    variant,
+    size,
+    asChild = false,
+    iconBefore,
+    iconAfter,
+    loading = false,
+    disabled = false,
+    type,
+    children,
+    ...props
+  },
+  ref,
+) {
+  const classes = cn(buttonVariants({ variant, size, className }));
+  const isDisabled = disabled || loading;
+
+  const content = (
+    <>
+      {loading ? (
+        <span className="flex h-4 w-4">
+          <Loader2 className="animate-spin" size={16} strokeWidth={2} />
+        </span>
+      ) : iconBefore}
+      {children}
+      {iconAfter ? (
+        <span
+          className="flex ml-2 transition-transform duration-200 ease-blueprint group-hover:translate-x-[3px]"
+        >
+          {iconAfter}
+        </span>
+      ) : null}
+    </>
+  );
+
   if (asChild) {
+    const child = isValidElement(children)
+      ? cloneElement(
+          children as ReactElement<{ children?: ReactNode }>,
+          undefined,
+          content,
+        )
+      : children;
+
     return (
-      <Slot
-        className={cn(buttonVariants({ variant, size, className }))}
-        {...props}
-      />
+      <Slot className={classes} ref={ref} {...props}>
+        {child}
+      </Slot>
     );
   }
+
   return (
     <button
-      type="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={classes}
+      ref={ref}
+      type={type ?? "button"}
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
       {...props}
-    />
+    >
+      {content}
+    </button>
   );
-}
+});
+
+Button.displayName = "Button";
