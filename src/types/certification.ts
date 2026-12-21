@@ -11,6 +11,8 @@ import type { ProjectMedia } from './project-media';
  * the owner provides real values. Nothing is fabricated.
  */
 export interface Certification {
+  /** Stable React/list key — generated when the item is created. */
+  id: string;
   /** Certificate title, e.g. "SQL (Intermediate)". */
   title: string;
   /** Issuing organization, e.g. "HackerRank". */

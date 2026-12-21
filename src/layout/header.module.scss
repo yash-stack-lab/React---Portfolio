@@ -1,0 +1,41 @@
+@use '../styles/mixins' as m;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--ui-z-header);
+  border-bottom: 1px solid var(--ui-line);
+  background: color-mix(in srgb, var(--ui-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.inner {
+  max-width: var(--ui-page-max);
+  margin-inline: auto;
+  display: flex;
+  min-height: 64px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-s-4);
+  padding-inline: var(--ui-page-inset);
+}
+
+.brand {
+  font-family: var(--ui-font-display);
+  font-size: 1.25rem;
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-s-2);
+}
+
+.menu {
+  @include m.from(md) {
+    display: none;
+  }
+}

@@ -1,144 +1,285 @@
-import { ArrowUpRight } from "lucide-react";
-import { NavLink } from "react-router";
-
-import { Button } from "@/ui/button";
-import { PageShell } from "@/layout/page-shell";
+import { Card } from "@/ui/card";
+import { Container } from "@/ui/container";
 import { Reveal } from "@/ui/reveal";
-import { SectionHeading } from "@/ui/section-heading";
+import { Section } from "@/ui/section";
+import { SectionHeader } from "@/ui/section-header";
+import { Tag } from "@/ui/tag";
 import { Seo } from "@/layout/seo";
-import { externalLinkProps } from "@/lib/links";
-import { profile } from "@/content/profile";
-import { socials } from "@/content/site";
+import { useContent } from "@/content/contentStore";
+
+const groupLabels: Record<string, string> = {
+  language: "Languages & fundamentals",
+  frontend: "Web & frontend",
+  backend: "Backend & frameworks",
+  database: "Databases",
+  tool: "Tools",
+  ai: "AI & agentic tools",
+};
+const groupOrder = ["language", "frontend", "backend", "database", "tool", "ai"];
 
 export default function AboutPage() {
+  const { content } = useContent();
+  const { profile, skills, experiences, certifications } = content;
+  const work = experiences.filter((e) => e.kind === "work");
+  const education = experiences.filter((e) => e.kind === "education");
+  const grouped = groupOrder
+    .map((key) => ({
+      key,
+      label: groupLabels[key] ?? key,
+      items: skills.filter((s) => s.group === key),
+    }))
+    .filter((g) => g.items.length > 0);
+
   return (
     <>
       <Seo
         title="About"
-        description={`${profile.fullName} — ${profile.roles.join(", ")}. Based in ${profile.location}.`}
+        description={`${profile.fullName} - ${profile.roles.join(", ")}. Based in ${profile.location}.`}
         path="/about"
       />
-      <PageShell>
-        <section className="pb-20 pt-8 sm:pb-28 sm:pt-10">
-          <SectionHeading
-            as="h1"
-            eyebrow="About / 02"
-            title="About"
-          />
-        </section>
 
-        <Reveal>
-          <section className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <div>
-              <p className="eyebrow text-accent">Who I am</p>
-              <div className="mt-5 space-y-4">
+      <Section surface="white">
+        <Container>
+          <Reveal>
+            <div
+              style={{
+                paddingTop: "clamp(1.5rem, 4vw, 3.5rem)",
+                display: "grid",
+                gap: "clamp(2rem, 4vw, 3.5rem)",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+                alignItems: "start",
+              }}
+            >
+              <div style={{ maxWidth: "44rem" }}>
+                <p className="meta-label" style={{ margin: 0, color: "var(--ui-link)" }}>
+                  About
+                </p>
+                <h1
+                  style={{
+                    margin: "var(--ui-s-4) 0 0",
+                    fontFamily: "var(--ui-font-display)",
+                    fontSize: "var(--ui-t-display-2)",
+                    lineHeight: "var(--ui-t-display-2-lh)",
+                    letterSpacing: "-0.015em",
+                    color: "var(--ui-ink)",
+                  }}
+                >
+                  A bit about me
+                </h1>
+                <p
+                  style={{
+                    margin: "var(--ui-s-4) 0 0",
+                    maxWidth: "38rem",
+                    fontSize: "var(--ui-t-body-1)",
+                    lineHeight: "var(--ui-t-body-1-lh)",
+                    color: "var(--ui-ink-2)",
+                  }}
+                >
+                  {profile.tagline}
+                </p>
+              </div>
+
+              <div style={{ display: "grid", gap: "var(--ui-s-4)", maxWidth: "42rem" }}>
                 {profile.bio.map((paragraph, i) => (
-                  <p key={i} className="max-w-[52ch] text-body-l text-ink-500">
+                  <p
+                    key={i}
+                    style={{
+                      margin: 0,
+                      fontSize: "var(--ui-t-body-2)",
+                      lineHeight: "var(--ui-t-body-1-lh)",
+                      color: "var(--ui-ink-2)",
+                    }}
+                  >
                     {paragraph}
                   </p>
                 ))}
               </div>
             </div>
+          </Reveal>
+        </Container>
+      </Section>
 
-            <aside className="h-fit rounded-lg border border-ink-100 bg-surface p-6 shadow-1 sm:p-8">
-              <p className="eyebrow text-accent">Profile</p>
-              <dl className="mt-5 space-y-4">
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Role</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.roles.join(", ")}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.location}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Email</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="underline decoration-ink-300 underline-offset-4 transition-colors ease-blueprint hover:text-accent hover:decoration-accent"
-                    >
-                      {profile.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-caption text-ink-500">Degree</dt>
-                  <dd className="mt-1 text-body text-ink-900">
-                    {profile.degree}
-                  </dd>
-                </div>
-              </dl>
+      <Section surface="subtle">
+        <Container>
+          <Reveal>
+            <SectionHeader eyebrow="At a glance" title="Details" titleAs="h2" />
+            <div
+              style={{
+                marginTop: "var(--ui-s-6)",
+                display: "grid",
+                gap: "var(--ui-s-6)",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              }}
+            >
+              <Detail label="Role" value={profile.roles.join(", ")} />
+              <Detail label="Location" value={profile.location} />
+              <Detail label="Degree" value={profile.degree} />
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
 
-              <div className="mt-6 border-t border-ink-100 pt-5">
-                <p className="font-mono text-caption text-ink-500">Elsewhere</p>
-                <ul className="mt-3 space-y-2">
-                  {socials.map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={s.url}
-                        {...externalLinkProps()}
-                        className="group inline-flex items-center gap-2 text-body text-ink-900 transition-colors ease-blueprint hover:text-accent"
-                      >
-                        {s.label}
-                        <ArrowUpRight
-                          size={14}
-                          aria-hidden="true"
-                          className="text-ink-500 transition-colors ease-blueprint group-hover:text-accent"
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="py-24 sm:py-32">
-            <SectionHeading
-              eyebrow="Philosophy"
-              title="How I think"
+      <Section surface="white">
+        <Container>
+          <Reveal>
+            <SectionHeader
+              eyebrow="Capabilities"
+              title="What I work with"
+              sub="Tools and technologies I use regularly."
+              titleAs="h2"
             />
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              {profile.principles.map((p, i) => (
+            <div style={{ marginTop: "var(--ui-s-8)", display: "grid", gap: "var(--ui-s-6)" }}>
+              {grouped.map((group) => (
                 <div
-                  key={i}
-                  className="rounded-lg border border-ink-100 p-6 transition ease-blueprint hover:border-ink-300 hover:shadow-2"
+                  key={group.key}
+                  style={{
+                    display: "grid",
+                    gap: "var(--ui-s-2) var(--ui-s-6)",
+                    gridTemplateColumns: "minmax(0, 1fr)",
+                    alignItems: "start",
+                    borderTop: "1px solid var(--ui-line)",
+                    paddingTop: "var(--ui-s-4)",
+                  }}
                 >
-                  <p className="font-display text-title text-ink-900">
-                    {p.statement}
-                  </p>
-                  <p className="mt-3 font-mono text-caption text-ink-500">
-                    from: {p.source}
-                  </p>
+                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>{group.label}</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--ui-sp-3)" }}>
+                    {group.items.map((skill) => (
+                      <Tag key={skill.name} label={skill.name} />
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
-          </section>
-        </Reveal>
+          </Reveal>
+        </Container>
+      </Section>
 
-        <Reveal>
-          <section className="flex flex-wrap gap-4 border-t border-ink-100 py-24 sm:py-32">
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/experience">Experience</NavLink>
-            </Button>
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/capabilities">Capabilities</NavLink>
-            </Button>
-            <Button asChild size="lg" variant="ghost">
-              <NavLink to="/contact">Contact</NavLink>
-            </Button>
-          </section>
-        </Reveal>
-      </PageShell>
+      <Section surface="subtle">
+        <Container>
+          <Reveal>
+            <SectionHeader eyebrow="Journey" title="Experience & education" titleAs="h2" />
+            <div style={{ marginTop: "var(--ui-s-8)", display: "grid", gap: "var(--ui-s-8)" }}>
+              {work.length > 0 ? (
+                <div>
+                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Work</p>
+                  <div style={{ marginTop: "var(--ui-s-4)", display: "grid", gap: "var(--ui-s-4)" }}>
+                    {work.map((entry) => (
+                      <TimelineRow
+                        key={`${entry.role}-${entry.period ?? ""}`}
+                        period={entry.period}
+                        title={entry.role}
+                        subtitle={entry.organization}
+                        meta={entry.location}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              <div>
+                <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Education</p>
+                <div style={{ marginTop: "var(--ui-s-4)", display: "grid", gap: "var(--ui-s-4)" }}>
+                  {education.map((entry) => (
+                    <TimelineRow
+                      key={`${entry.degree}-${entry.period ?? ""}`}
+                      period={entry.period}
+                      title={entry.degree}
+                      subtitle={entry.institution}
+                      meta={entry.location}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      {certifications.length > 0 ? (
+        <Section surface="white">
+          <Container>
+            <Reveal>
+              <SectionHeader eyebrow="Certifications" title="Selected certifications" titleAs="h2" />
+              <div
+                style={{
+                  marginTop: "var(--ui-s-8)",
+                  display: "grid",
+                  gap: "var(--ui-s-5)",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                }}
+              >
+                {certifications.map((cert) => (
+                  <Card key={cert.title} variant="boxed" padding="md">
+                    {cert.media ? (
+                      <div
+                        style={{
+                          aspectRatio: "4 / 3",
+                          overflow: "hidden",
+                          borderRadius: "var(--ui-r-sm)",
+                          background: "var(--ui-subtle)",
+                          marginBottom: "var(--ui-s-4)",
+                        }}
+                      >
+                        <img
+                          src={cert.media.src}
+                          alt={cert.media.alt}
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                          loading="lazy"
+                          decoding="async"
+                          width={1600}
+                          height={1200}
+                        />
+                      </div>
+                    ) : null}
+                    <p style={{ margin: 0, fontSize: "var(--ui-t-body-2)", color: "var(--ui-ink)", fontWeight: 500 }}>
+                      {cert.title}
+                    </p>
+                    {cert.issuer ? (
+                      <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>
+                        {cert.issuer}
+                      </p>
+                    ) : null}
+                  </Card>
+                ))}
+              </div>
+            </Reveal>
+          </Container>
+        </Section>
+      ) : null}
     </>
+  );
+}
+
+function Detail({ label, value }: { label: string; value: string }) {
+  return (
+    <div style={{ borderTop: "1px solid var(--ui-line)", paddingTop: "var(--ui-s-3)" }}>
+      <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>{label}</p>
+      <p style={{ margin: "var(--ui-sp-3) 0 0", color: "var(--ui-ink)", fontSize: "var(--ui-t-body-2)", lineHeight: "var(--ui-t-body-2-lh)" }}>{value}</p>
+    </div>
+  );
+}
+
+function TimelineRow({
+  period,
+  title,
+  subtitle,
+  meta,
+}: {
+  period: string | undefined;
+  title: string | undefined;
+  subtitle: string | undefined;
+  meta?: string | undefined;
+}) {
+  return (
+    <div className="timeline-row">
+      <p style={{ margin: 0, fontFamily: "var(--ui-font-mono)", fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>
+        {period}
+      </p>
+      <div>
+        <p style={{ margin: 0, fontSize: "var(--ui-t-body-2)", color: "var(--ui-ink)", fontWeight: 500, lineHeight: "1.4" }}>{title}</p>
+        <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-body-3)", color: "var(--ui-ink-2)", lineHeight: "1.5" }}>{subtitle}</p>
+        {meta ? <p style={{ margin: "var(--ui-sp-1) 0 0", fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>{meta}</p> : null}
+      </div>
+    </div>
   );
 }

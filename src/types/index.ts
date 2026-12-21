@@ -16,3 +16,4 @@ export type { Experience, ExperienceKind } from './experience';
 export type { Skill, SkillGroup } from './skill';
 export type { SocialLink, SocialPlatform } from './social';
 export type { Certification } from './certification';
+export type { SiteContent, ProfileContent, LabExperiment, PortfolioContent } from './content';

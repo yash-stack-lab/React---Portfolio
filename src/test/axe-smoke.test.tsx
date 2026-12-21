@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { Button } from "@/ui/button";
-import { SectionHeading } from "@/ui/section-heading";
+import { SectionHeader } from "@/ui/section-header";
 import { Tag } from "@/ui/tag";
 import axe from "axe-core";
 
@@ -25,9 +25,9 @@ describe("a11y smoke", () => {
     const { container } = render(
       <MemoryRouter>
         <main>
-          <SectionHeading eyebrow="About" title="About" />
+          <SectionHeader eyebrow="About" title="About" />
           <p>
-            <Tag href="/about">About</Tag>
+            <Tag label="About" />
           </p>
           <Button variant="ghost">Contact</Button>
         </main>
@@ -40,7 +40,7 @@ describe("a11y smoke", () => {
     const { container } = render(
       <MemoryRouter>
         <footer>
-          <a href="https://github.com/kashtiyash">GitHub</a>
+          <a href="https://github.com/yash-stack-lab">GitHub</a>
           <a href="https://www.linkedin.com/in/yash-kashti-23748a202/">
             LinkedIn
           </a>

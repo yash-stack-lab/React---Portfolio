@@ -1,0 +1,54 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's chip (`.ds-chip`): a pill on the pale grey, 14px Regular, primary when it is on.
+ *
+ * ONE APPEARANCE, THREE USES: a label (a span, no hand cursor), a filter (a button carrying
+ * `aria-pressed`, which is also the styling hook, so the accessible and visible states cannot
+ * disagree) and a removable token. The mixin gives the hand cursor and hover only to a button.
+ */
+
+.root {
+  @include m.chip("[aria-pressed='true']");
+}
+
+.unsure {
+  @include m.chip-unsure("[aria-pressed='true']");
+}
+
+/* The compact chip (`size="sm"`): caption text in a tighter pill, so it sits inside a line of other
+   content — beside a card's title — without making that line taller. Doubled, to outweigh the
+   chip's own padding and size whatever order the rules load in. */
+.sm.sm {
+  gap: var(--ui-s-1);
+  padding: 3px var(--ui-sp-4);
+  font-size: var(--ui-t-caption);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The remove affordance on a token. Its own button, because removing is a different action from
+   selecting and a screen reader has to be able to say so. */
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-inline-end: -4px;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--ui-r-full);
+
+  @include m.focus-ring;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}

@@ -10,7 +10,7 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-ext-500.css";
 @import "tailwindcss";
-@import "./tokens.css";
+@import "./ui-kit-tokens.css";
 
 @layer base {
   html {
@@ -18,13 +18,12 @@
     scroll-behavior: smooth;
   }
 
-  /* Cross-page navigation crossfade (react-router viewTransition). */
   ::view-transition-old(root) {
-    animation: 120ms var(--ease-blueprint) both fade-out;
+    animation: 120ms var(--ui-ease) both fade-out;
   }
 
   ::view-transition-new(root) {
-    animation: 240ms var(--ease-blueprint) both fade-in;
+    animation: 240ms var(--ui-ease) both fade-in;
   }
 
   @keyframes fade-out {
@@ -46,24 +45,25 @@
   }
 
   body {
-    background-color: var(--color-paper-50);
-    color: var(--color-ink-900);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
+    background-color: var(--ui-surface);
+    color: var(--ui-ink);
+    font-family: var(--ui-font);
+    font-size: var(--ui-t-body-2);
+    line-height: var(--ui-t-body-2-lh);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     text-wrap: pretty;
+    margin: 0;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-paper-50);
+    background-color: var(--ui-accent-800);
+    color: var(--ui-white);
   }
 
   :focus-visible {
     outline: none;
-    box-shadow: var(--shadow-focus);
+    box-shadow: var(--ui-shadow-sm);
   }
 
   h1,
@@ -71,40 +71,10 @@
   h3,
   h4 {
     font-family: var(--font-display);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
     text-wrap: balance;
   }
 
-  /* Tabular figures for mono data tone (design-system §2). */
-  .font-mono {
-    font-feature-settings: "tnum" 1;
-  }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-ink-900: #f3f4f5;
-      --color-ink-700: #b9bec4;
-      --color-ink-500: #8a9097;
-      --color-ink-300: #23262b;
-      --color-ink-100: #343940;
-      --color-paper-50: #0b0c0e;
-      --color-paper-100: #131518;
-      --color-surface: #131518;
-      --color-accent: #5a7bff;
-      --color-accent-strong: #7b96ff;
-      --color-accent-tint: rgb(90 123 255 / 0.14);
-      --color-accent-contrast: #8ba4ff;
-      --color-accent-contrast-strong: #a6baff;
-      --shadow-1: none;
-      --shadow-2: none;
-      --shadow-3: none;
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -121,30 +91,113 @@
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-primary: #f3f4f5;
+  --ui-surface: #0b0c0e;
+  --ui-surface-2: #131518;
+  --ui-ink: #f3f4f5;
+  --ui-ink-2: #b9bec4;
+  --ui-ink-3: #8a9097;
+  --ui-white: #0b0c0e;
+  --ui-subtle: #131518;
+  --ui-subtle-2: #1a1c20;
+  --ui-line: #23262b;
+  --ui-line-soft: #1a1c20;
+  --ui-grey-100: #1a1c20;
+  --ui-grey-200: #23262b;
+  --ui-grey-300: #8a9097;
+  --ui-grey-400: #b9bec4;
+  --ui-grey-500: #b9bec4;
+  --ui-track: #1a1c20;
+  --ui-accent-800: #5a7bff;
+  --ui-accent-900: #7b96ff;
+  --ui-link: #5a7bff;
+  --ui-focus: #5a7bff;
+  --ui-wash: color-mix(in srgb, var(--ui-primary) 6%, transparent);
+  --ui-scrim: rgba(16 18 22 / 0.6);
+  --ui-shadow-sm: none;
+  --ui-shadow-md: none;
+  --ui-shadow-lg: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ui-primary: #f3f4f5;
+    --ui-surface: #0b0c0e;
+    --ui-surface-2: #131518;
+    --ui-ink: #f3f4f5;
+    --ui-ink-2: #b9bec4;
+    --ui-ink-3: #8a9097;
+    --ui-white: #0b0c0e;
+    --ui-subtle: #131518;
+    --ui-subtle-2: #1a1c20;
+    --ui-line: #23262b;
+    --ui-line-soft: #1a1c20;
+    --ui-grey-100: #1a1c20;
+    --ui-grey-200: #23262b;
+    --ui-grey-300: #8a9097;
+    --ui-grey-400: #b9bec4;
+    --ui-grey-500: #b9bec4;
+    --ui-track: #1a1c20;
+    --ui-accent-800: #5a7bff;
+    --ui-accent-900: #7b96ff;
+    --ui-link: #5a7bff;
+    --ui-focus: #5a7bff;
+    --ui-wash: color-mix(in srgb, var(--ui-primary) 6%, transparent);
+    --ui-scrim: rgba(16 18 22 / 0.6);
+    --ui-shadow-sm: none;
+    --ui-shadow-md: none;
+    --ui-shadow-lg: none;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101216;
+  color: #f3f4f5;
+}
+
+:root[data-theme="dark"] .site-footer {
+  background: #16181c;
+  border-top-color: #2a2d33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-footer {
+    background: #16181c;
+    border-top-color: #2a2d33;
+  }
+}
+
 @layer components {
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--text-eyebrow);
-    line-height: var(--text-eyebrow--line-height);
+  .eyebrow,
+  .meta-label {
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-t-caption);
+    line-height: 1.4;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.6s var(--ease-blueprint),
-      transform 0.6s var(--ease-blueprint);
+  .timeline-row {
+    display: grid;
+    gap: var(--ui-sp-2);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    border-top: 1px solid var(--ui-line);
+    padding-top: var(--ui-s-3);
   }
 
-  .reveal.is-revealed {
-    opacity: 1;
-    transform: translateY(0);
+  @media (min-width: 640px) {
+    .timeline-row {
+      gap: var(--ui-sp-2) var(--ui-s-6);
+      grid-template-columns: minmax(96px, 10rem) minmax(0, 1fr);
+    }
   }
 
-  /* Faint blueprint dot-grid backdrop (project-showcase §7 visual zone). */
   .dot-grid {
     background-image: radial-gradient(
       rgb(108 112 118 / 0.22) 1px,
@@ -152,12 +205,10 @@
     );
     background-size: 16px 16px;
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
+@layer utilities {
+  .ease-blueprint { transition-timing-function: var(--ui-ease); }
+  .font-display { font-family: var(--ui-font-display); }
+  .font-mono { font-family: var(--ui-font-mono); }
 }

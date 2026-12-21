@@ -1,0 +1,43 @@
+/*
+ * The brand's section: `.ds-section`'s vertical rhythm, plus the four `data-surface` values its
+ * modules declare.
+ *
+ * `.ds-section` itself is a single declaration, because in the catalogue each module styles its own
+ * surface (`.u11[data-surface="white"]`, `.m09[data-surface="subtle"]`, and so on). The four surfaces
+ * are the same four everywhere, so they belong to the atom.
+ *
+ * The vertical rhythm is a clamp rather than breakpoints — see the token's own note.
+ */
+
+.root {
+  padding-block: var(--ui-section-y);
+}
+
+/* A section that sits directly against another of the same surface, or one whose content brings its
+   own spacing. The brand does this with an inline `padding-block: 0`. */
+.flush {
+  padding-block: 0;
+}
+
+.white {
+  background: var(--ui-surface);
+  color: var(--ui-primary);
+}
+
+.subtle {
+  background: var(--ui-subtle);
+  color: var(--ui-primary);
+}
+
+.accent {
+  background: var(--ui-accent-100);
+  color: var(--ui-primary);
+}
+
+/* The only dark surface. Text colour is set here for anything that is NOT a kit component — a raw
+   `<p>` a consumer drops in — while kit components learn about it through the surface context, since
+   the brand's own descendant rules cannot reach a hashed class. */
+.primary {
+  background: var(--ui-primary);
+  color: var(--ui-white);
+}

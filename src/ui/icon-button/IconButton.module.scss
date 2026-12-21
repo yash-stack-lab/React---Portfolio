@@ -1,0 +1,83 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's icon-only button (`.ds-btn.is-icon`): a square of the same height as a labelled
+ * button, 48px, with an 18px glyph — and 40px at `sm`. A labelled button's own icons are 16px; an
+ * icon alone is larger, because it is carrying the whole meaning.
+ *
+ * Everything else — the fills, the hovers, the dark-surface set — comes from `Button`, which this
+ * renders through. Only the shape belongs here.
+ */
+
+.root {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  flex: none;
+}
+
+.sm {
+  width: 40px;
+  height: 40px;
+}
+
+.root svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+/*
+ * THE PLAY BUTTON ON A PHOTOGRAPH: 80px, and 60px where the screen is narrow enough that it would
+ * otherwise cover the frame it sits on.
+ *
+ * It grows a little on hover, which a square button does not — a circle can scale without its edges
+ * arriving anywhere unexpected, and on a photograph there is nothing beside it to disturb.
+ */
+/* Mobile first: the phone size is the base and the big one is the override, so the rule reads in
+   the same direction as every other breakpoint in the kit. `sm` is the system's own 600px rather
+   than a figure invented here. */
+.lg {
+  width: 60px;
+  height: 60px;
+}
+
+.lg svg {
+  width: 20px;
+  height: 20px;
+}
+
+@include m.from(sm) {
+  .lg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .lg svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.circle {
+  border-radius: var(--ui-r-full);
+  transition: transform var(--ui-dur) var(--ui-ease);
+
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

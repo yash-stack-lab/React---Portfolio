@@ -1,0 +1,100 @@
+@use '../../styles/mixins' as m;
+
+.trigger {
+  @include m.field-control;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-s-2);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+
+  &[data-placeholder] {
+    color: var(--ui-ink-soft);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.chevron {
+  flex: none;
+  color: var(--ui-ink-soft);
+}
+
+/* Matches the trigger's width so the list never opens narrower than the field that produced it,
+   and is bounded by the space Radix measured between the trigger and the viewport edge. */
+.content {
+  z-index: var(--ui-z-popup);
+  min-width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  overflow: hidden;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+.viewport {
+  padding: 6px 0;
+}
+
+/* One rule for pointer and keyboard: Radix sets `data-highlighted` for both. */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-s-2);
+  padding: var(--ui-s-2) var(--ui-s-3);
+  font-family: var(--ui-font);
+
+  /*
+   * THE OPTION FOLLOWS THE CONTROL. It was a flat 13px under a 16px trigger — two different
+   * scales inside one control, which a reader sees as the list not belonging to the field that
+   * opened it. It now reads `--ui-field-fs`, the same property the trigger reads, and falls back
+   * to the trigger's own default. So a `size="sm"` moves both, and neither moves on its own.
+   */
+  font-size: var(--ui-field-fs, var(--ui-t-body-2));
+  color: var(--ui-primary);
+  cursor: pointer;
+  outline: none;
+
+  &[data-highlighted] {
+    background: var(--ui-track);
+  }
+
+  &[data-disabled] {
+    color: var(--ui-ink-soft);
+    cursor: default;
+  }
+}
+
+/* The option's words, and its badge beside them. Only the words are echoed by the closed control. */
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-s-2);
+  min-width: 0;
+}
+
+.tick {
+  flex: none;
+  color: var(--ui-primary);
+}
+
+/* The non-default sizes. Height comes from the shared `--ui-control-h-*` scale, so these line up
+   with a Button of the same `size` by construction. */
+.compact {
+  @include m.field-density('compact');
+}
+
+/*
+ * `size="sm"` — the box AND the type, together. `.compact` above is the older padding-only axis and
+ * is deliberately left alone: brand templates pass `density="compact"` and their text must not move.
+ */
+.sm {
+  @include m.field-size('sm');
+}

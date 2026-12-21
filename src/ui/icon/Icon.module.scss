@@ -1,0 +1,5 @@
+// An icon keeps its size in a flex row: beside a long label the text wraps, the glyph does not
+// get squeezed.
+.root {
+  flex: none;
+}

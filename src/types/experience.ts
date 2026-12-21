@@ -2,6 +2,8 @@ import type { DateLabel } from './common';
 
 /** Shared timeline row fields. */
 interface ExperienceBase {
+  /** Stable React/list key — generated when the item is created. */
+  id: string;
   /** Period label verbatim from source (e.g. "2019 - 2023", "2017"). */
   period?: DateLabel;
   /** Sortable years — present only when known; used for timeline ordering. */

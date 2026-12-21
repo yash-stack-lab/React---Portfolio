@@ -1,0 +1,74 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's sheen, matching `.u11-sk`.
+ *
+ * The gradient is the whole of the design: grey at 25%, a band of the pale accent mixed 22% into that
+ * same grey at 37%, grey again at 63%, over a background four times the element's width, slid to
+ * -135% across 1.4s.
+ *
+ * MIXED INTO THE GREY, not laid over it. That is what keeps the band reading as a placeholder: a
+ * straight accent over a light base turns lilac, and a lilac skeleton draws the eye to the thing that
+ * is not there yet.
+ */
+
+/*
+ * A BLOCK, because the shape is a `<span>`. Inline, it ignores the `width` and `height` the caller
+ * sizes it with and paints nothing at all — Acme Hub's /hub/learning loading state was a blank page
+ * of four of these until the page forced them to `display: block` itself.
+ */
+.box {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--ui-track) 25%,
+    color-mix(in srgb, var(--ui-accent-500) 22%, var(--ui-track)) 37%,
+    var(--ui-track) 63%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--ui-r-sm);
+  animation: skeleton-sheen 1.4s ease infinite;
+
+  /* A sheen is decoration, not information — the first thing to drop. The shape stays. */
+  @include m.reduced-motion {
+    animation: none;
+  }
+}
+
+/* 11px, the brand's own line height. Full radius rather than `--r-sm`: a line standing in for a
+   line of text has no corners, and at 11px tall the difference is the whole of its silhouette. */
+.line {
+  height: 11px;
+  border-radius: var(--ui-r-full);
+}
+
+/* Taller, for a line standing in for a heading rather than for body copy. */
+.heading {
+  height: 16px;
+}
+
+.circle {
+  border-radius: var(--ui-r-full);
+  flex-shrink: 0;
+}
+
+/* A run of lines, ragged on purpose: three of identical length read as a table, not as prose.
+   10px between them is the brand's own gap in `.u11-skel`. */
+.text {
+  /* `flex: 1` matters more than it looks: the lines are sized in PERCENTAGES, so without it the
+     block takes its width from its content — which is nothing but percentages — and every line
+     resolves to 60% of zero. The placeholder renders, empty, and looks like a bug in the sheen. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* `backwards`, never `both`: a forwards fill keeps the last keyframe applied for ever, and an
+   animated value outranks a normal declaration — so a later state change is silently dead. */
+@keyframes skeleton-sheen {
+  to {
+    background-position: -135% 0;
+  }
+}

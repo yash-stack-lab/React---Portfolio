@@ -1,0 +1,301 @@
+@use '../../styles/mixins' as m;
+
+/*
+ * The brand's button: 16px Regular at 16/24 padding, a 4px radius, matching `.ds-btn` and its
+ * variant classes.
+ *
+ * IT IS NOT SIZED TO A FORM FIELD. The brand's own inputs are ~40px tall against a 48px button and a
+ * 44px small button, so a CTA stands proud of a field by design. `sm` is the one to put beside an
+ * input; anything tighter than that is not a size this brand has.
+ *
+ * FOUR VARIANTS, from eleven brand classes, because they collapse: solid/primary/primary are one thing,
+ * outline/ghost are one thing, and every `-white` / `-on-dark` class is the same variant seen on a
+ * dark surface — which the component reads from its surface rather than the caller naming it.
+ * `danger` is the one variant with no counterpart in the brand; its own note says why.
+ */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-s-2);
+  font: inherit;
+  font-size: var(--ui-t-button);
+  font-weight: var(--ui-fw-regular);
+  line-height: 1;
+  padding: 16px 24px;
+  border-radius: var(--ui-r-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+
+  /*
+   * THE LABEL WRAPS, because the brand's `.ds-btn` sets no `white-space` and the difference is
+   * visible on a phone. Two actions side by side at 390px fit only if their labels can break:
+   * with `nowrap` neither button can shrink, the row wraps instead, and a pair the catalogue keeps
+   * on one line becomes a stack. Caught by rendering N07's mobile frame beside its fragment.
+   */
+  overflow-wrap: break-word;
+  transition:
+    background-color var(--ui-dur-link) var(--ui-ease),
+    color var(--ui-dur-link) var(--ui-ease),
+    border-color var(--ui-dur-link) var(--ui-ease);
+
+  @include m.focus-ring;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+/* The brand's `ds-btn-sm`. 44px tall — the size to use beside a form field, since the default's
+   48px stands proud of the brand's own ~40px input. */
+.sm {
+  padding: 14px 20px;
+}
+
+/* 32px, for a button inside a dense surface — an alert's actions, a card's footer. A kit addition:
+   the brand's smallest is `sm`. The height is set rather than grown from padding so it holds at 32
+   whatever the label's line-height. */
+.xs {
+  height: 32px;
+  padding: 0 var(--ui-s-5);
+  font-size: var(--ui-t-ui-15);
+}
+
+/* `lg` is the portfolio's large CTA — roomier than the brand's `md`. */
+.lg {
+  padding: 20px 32px;
+  font-size: var(--ui-t-button);
+}
+
+/* Sized to a small field (`field-size('sm')`): the field's own text, line height and padding over the
+   same 1px border, so the button stands exactly as tall as the drop-down or search beside it, and
+   reads in the same type. Its look (variant, radius) stays the button's. */
+.fieldSm {
+  font: inherit;
+
+  @include m.field-size('sm');
+}
+
+/* `ds-btn-pill`. The brand also publishes `ds-btn-square`, which sets the same `--r-sm` the base
+   already has, so it is not a shape a caller ever needs to ask for. */
+.pill {
+  border-radius: var(--ui-r-full);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ---- On a light surface ---- */
+
+.solid {
+  background: var(--ui-primary);
+  color: var(--ui-white);
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--ui-accent-900);
+  }
+}
+
+.outline {
+  background: transparent;
+  color: var(--ui-primary);
+  border-color: var(--ui-primary);
+
+  /* The brand's outline button FILLS on hover rather than tinting — a deliberate, high-contrast
+     inversion, and the single most recognisable interaction in the system. */
+  &:hover:not(:disabled) {
+    background: var(--ui-primary);
+    color: var(--ui-white);
+  }
+}
+
+.bare {
+  background: transparent;
+  color: var(--ui-primary);
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--ui-wash);
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ui-ink);
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--ui-wash);
+    border-color: var(--ui-primary);
+  }
+}
+
+/*
+ * TEXT: no border, no background, and none on hover either — only the colour moves, to the deep
+ * accent. It is the quietest action the brand has, for a link-shaped control that still has to be a
+ * button. `bare` is the step above it: also borderless, but it takes a background on hover.
+ */
+.text {
+  background: transparent;
+  color: var(--ui-primary);
+  border-color: transparent;
+  text-decoration: none;
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--ui-accent-800);
+  }
+}
+
+/*
+ * DANGER IS A KIT ADDITION, and the only one here.
+ *
+ * An app has "Remove member" and "Withdraw request", and giving those the same
+ * primary as "Continue" is how somebody deletes the wrong thing. Built from `--ui-red`.
+ */
+.danger {
+  background: var(--ui-red);
+  color: var(--ui-white);
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--ui-red-dark);
+  }
+}
+
+/*
+ * DANGER-OUTLINE: the destructive action that is not the main one — "Decline" beside "Approve". The
+ * outline button's box in red, so it sits level with an outline "Ask for changes" rather than
+ * reading as a stray link, and a faint red wash on hover rather than the outline's solid fill. A
+ * solid red block beside a solid primary one outweighs it; the solid `danger` belongs on the
+ * confirmation, at the point of no return.
+ */
+.danger-outline {
+  background: transparent;
+  color: var(--ui-red);
+  border-color: var(--ui-red);
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ui-red) 8%, transparent);
+    color: var(--ui-red-dark);
+    border-color: var(--ui-red-dark);
+  }
+}
+
+/*
+ * LINK IS A KIT ADDITION: a button drawn as a text link, for an action that sits in a sentence or
+ * beside a value — "Change", "answer", "fix it". No box at any size; the brand's link colour and an
+ * underline held 2px off the text.
+ */
+.link {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--ui-link);
+  border: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover:not(:disabled) {
+    color: var(--ui-accent-900);
+  }
+}
+
+/* ---- On a dark surface: the brand's `-white` / `-on-dark` set ---- */
+
+.inverse {
+  &.solid {
+    background: var(--ui-white);
+    color: var(--ui-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--ui-subtle);
+    }
+  }
+
+  &.outline {
+    background: transparent;
+    color: var(--ui-white);
+    border-color: var(--ui-white);
+
+    &:hover:not(:disabled) {
+      background: var(--ui-white);
+      color: var(--ui-primary);
+    }
+  }
+
+  &.bare {
+    color: var(--ui-white);
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &.text,
+  &.link {
+    color: var(--ui-white);
+
+    &:hover:not(:disabled) {
+      background: transparent;
+      color: var(--ui-accent-500);
+    }
+  }
+}
+
+/*
+ * THE IN-BUTTON SPINNER is a rotating ring, not the `Spinner` dot device: at 16px inside a label the
+ * eight dots are a smudge, and the brand draws this one separately for that reason. It borrows the
+ * button's own ink, so it is correct on every variant without knowing which one it is in.
+ */
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: var(--ui-r-full);
+  border: 2px solid currentcolor;
+  border-top-color: transparent;
+  animation: button-spin 0.7s linear infinite;
+
+  /* Slowed rather than stopped: it is the only thing saying the button is still working. */
+  @include m.reduced-motion {
+    animation-duration: 2s;
+  }
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * THE ARROW NUDGE: the brand moves a trailing icon 3px on hover (`.ds-btn:hover .arrow`). It is
+ * the affordance that says "this goes somewhere", and it is why `iconAfter` gets its own class
+ * rather than being an anonymous child.
+ */
+.iconAfter {
+  display: inline-flex;
+  transition: transform var(--ui-dur) var(--ui-ease);
+}
+
+.root:hover:not(:disabled) .iconAfter {
+  transform: translateX(3px);
+}
+
+@include m.reduced-motion {
+  .iconAfter {
+    transition: none;
+  }
+
+  .root:hover:not(:disabled) .iconAfter {
+    transform: none;
+  }
+}

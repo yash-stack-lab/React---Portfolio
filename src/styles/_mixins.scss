@@ -1,0 +1,672 @@
+@use 'sass:map';
+@use 'vars' as v;
+
+// Shared mixins. Anything a component would otherwise copy lives here once.
+
+/// The form's own rhythm: label → hint → control → error, 6px apart (the brand's `.u05-field`).
+/// One value for `Field` and for a fieldset of choices (`choice-fieldset`), so a text question and
+/// a choice question space their labels the same way and cannot drift apart again.
+$fieldGap: 6px;
+
+/// MOBILE FIRST IS A HOUSE RULE IN THIS PACKAGE, not a preference.
+///
+/// Every component's base declarations are its SMALL-SCREEN styles — single column, full
+/// width, tighter padding — and every enhancement is layered on with `from()`, which only
+/// ever emits `min-width`. There is no `to()` mixin and no `max-width` query anywhere in
+/// `src/`; adding one is how a sheet silently inverts and starts shipping the desktop layout
+/// to a phone, which is the majority of this app's traffic.
+///
+///     .root { padding: var(--ui-s-3); }        // phone
+///     @include m.from(md) { padding: 18px; }  // ≥900px
+@mixin from($name) {
+  @if not map.has-key(v.$bp, $name) {
+    @error "Unknown breakpoint `#{$name}`. Known: #{map.keys(v.$bp)}.";
+  }
+
+  @media (min-width: map.get(v.$bp, $name)) {
+    @content;
+  }
+}
+
+/// WCAG 2.2 AA (2.5.8) puts the minimum target at 24×24 CSS px; a finger wants ~44.
+/// Grows the HIT AREA with a pseudo-element rather than the box, so a 26px icon button stays
+/// 26px on screen and still takes a thumb on a phone.
+/// A scrollbar that recedes instead of shouting.
+///
+/// The platform default is a ~16px chrome-grey trough that sits permanently beside the content,
+/// eats width, and is usually the loudest thing on the panel it belongs to. This makes it thin and
+/// low-contrast at rest and darker while the pointer is inside, so it reads as a hint rather than
+/// as furniture.
+///
+/// DELIBERATELY STILL VISIBLE. `scrollbar-width: none` looks cleaner and hides the only cue that
+/// there is more to see, which is worse than an ugly scrollbar — a table whose rows continue below
+/// the fold with nothing to say so reads as a table that ends there.
+///
+/// Both spellings are stated on purpose: the standard properties do not reach Safari, and
+/// `::-webkit-scrollbar` does not reach Firefox.
+///
+/// `$axis: both` sizes the horizontal bar as well, for a box that scrolls in two directions — the
+/// data table does, and a `width`-only rule leaves its bottom scrollbar at the platform default,
+/// which is the one people notice most because it runs the full width of the card.
+@mixin thin-scrollbar($axis: 'vertical') {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-line) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+
+    @if $axis == 'both' {
+      height: 6px;
+    }
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--ui-line);
+    border-radius: var(--ui-r-full);
+  }
+
+  /* Darker while the pointer is in the box, so it is findable exactly when someone reaches for it
+     and unobtrusive the rest of the time. */
+  &:hover {
+    scrollbar-color: var(--ui-ink-soft) transparent;
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--ui-ink-soft);
+    }
+  }
+}
+
+@mixin touch-target($size: 44px) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, #{$size});
+      height: max(100%, #{$size});
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/// The site-wide focus ring: 2px solid, offset 2px, in the focus token.
+///
+/// `:focus-visible`, never `:focus` — a mouse user does not need a ring and a keyboard user
+/// cannot work without one. Every interactive component in the kit includes this; if you find
+/// yourself writing an `outline` by hand, use this instead.
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: $offset;
+  }
+}
+
+/// The brand's density axis for a text control: `comfortable` is the default padding, `compact`
+/// tightens it.
+///
+/// PADDING, NOT HEIGHT. The brand has no fixed control heights — a field is as tall as its type plus
+/// its padding — so a density is two numbers rather than a token lookup. And the type size never
+/// changes with it: 16px on a phone is what stops iOS Safari zooming the viewport on focus, and a
+/// dense table filter needs that as much as a sign-up form does.
+/// WHAT A FIELD'S LABEL LOOKS LIKE, in one place.
+///
+/// A `<legend>` over a radio or checkbox group is a field label — it names the group exactly as
+/// `<label>` names an input, and a reader scanning a form down its left edge sees one column, not
+/// two kinds of thing. They had drifted into three treatments: `Field` at 14px primary, the two group
+/// legends at 12px grey, and `RatingScale` at 14px in a different ink. Side by side in one form the
+/// group legends read as captions under the fields above them rather than as labels for what
+/// follows.
+///
+/// Every one of them includes this now, so there is one place to change and no way to drift.
+@mixin field-label {
+  font-size: var(--ui-t-body-3);
+  line-height: 1.3;
+  font-weight: var(--ui-fw-medium);
+  color: var(--ui-primary);
+
+  [data-part='code'] {
+    @include question-code;
+  }
+}
+
+/// A question's code before its label — "D6" — read first but quieter than the words.
+@mixin question-code {
+  margin-inline-end: var(--ui-s-2);
+  font-weight: var(--ui-fw-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-grey-400);
+}
+
+/// A control's box and its text, at one step.
+///
+/// `--ui-field-fs` stays the first term of the `font-size` so an explicit `typography` prop still
+/// overrides the size's own type. From the caller's side they are one prop; a call site that
+/// genuinely wants them apart is still allowed to say so.
+///
+/// `md` declares nothing — it is what `field-control` already sets, so the default path emits no
+/// extra rule and no existing consumer moves.
+@mixin field-size($size) {
+  @if $size == 'sm' {
+    padding-block: 8px;
+    padding-inline: 12px;
+    font-size: var(--ui-field-fs, var(--ui-t-body-3));
+  }
+}
+
+/// The older padding-only axis, kept working. `compact` is `field-size('sm')` minus the type.
+@mixin field-density($density) {
+  @if $density == 'compact' {
+    /*
+     * The two axes SEPARATELY, not the `padding` shorthand. A control that offsets one edge for an
+     * icon — `SearchInput` reserves 34px for its magnifier — has that offset wiped by a shorthand,
+     * and the icon then sits on top of the placeholder. Setting the axes apart lets a component
+     * override the inline padding while density keeps the block padding.
+     */
+    padding-block: 8px;
+    padding-inline: 12px;
+  }
+}
+
+/// The focus treatment on a control: the border goes to the deep accent, with a soft ring outside it.
+///
+/// The ring is 3px at 16% of the border's tone — the brand's text-field focus (`.u05-input:focus`),
+/// enough to read against white, subtle or accent without becoming a glow. An invalid field passes the
+/// red tone, as the brand's `.is-error:focus` does.
+///
+/// THE TRANSPARENT OUTLINE STAYS. Windows High Contrast mode discards `box-shadow` entirely and turns
+/// a transparent outline into a real one; without this line, focus is invisible in forced-colors
+/// mode, which the brand's own CSS does not account for.
+@mixin soft-focus-ring($offset: 2px, $tone: var(--ui-accent-800)) {
+  &:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: $offset;
+    border-color: $tone;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #{$tone} 16%, transparent);
+  }
+}
+
+/// Screen-reader-only content.
+///
+/// ⚠️ Only works on a BLOCK container. `height: 1px` on a `display: table` box is treated as a
+/// minimum and `overflow` does not apply to a table wrapper box, so a "visually hidden" table
+/// is not hidden. Use `visually-hidden-clip` on a wrapping div for those.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin visually-hidden-clip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// The shared look of a text-entry control — input, textarea, select.
+///
+/// One mixin rather than three copies: input, textarea and select are one control in the brand's own
+/// stylesheet too, declared as a single rule.
+///
+/// 16px AT EVERY WIDTH. Not only because the brand sets one size, but because anything smaller makes
+/// iOS Safari zoom the viewport on focus and never zoom back out — the single most common mobile form
+/// complaint. Density is a separate axis, and it changes the padding rather than the type.
+@mixin field-control {
+  font: inherit;
+
+  /*
+   * OPT-IN TYPE, defaulting to the brand's field size.
+   *
+   * `--ui-field-fs` lets one call site step a control's text without restyling every other
+   * consumer — a dense admin table wants 14px where a sign-up form wants 16px, and the two live
+   * in the same design system. Unset, this resolves to `--ui-t-body-2` exactly as before, so no
+   * existing consumer or brand template moves.
+   *
+   * 16px REMAINS THE DEFAULT ON PURPOSE: below it iOS Safari zooms the viewport when a field
+   * takes focus. A caller stepping down accepts that on mobile, which is why it is a decision a
+   * call site makes rather than one `field-density` makes for it.
+   */
+  font-size: var(--ui-field-fs, var(--ui-t-body-2));
+  color: var(--ui-primary);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md);
+  padding-block: 11px;
+  padding-inline: 13px;
+  min-width: 0;
+  width: 100%;
+  transition:
+    border-color var(--ui-dur-link) var(--ui-ease),
+    box-shadow var(--ui-dur-link) var(--ui-ease);
+
+  &::placeholder {
+    color: var(--ui-grey-400);
+  }
+
+  @include soft-focus-ring;
+
+  &:disabled {
+    background: var(--ui-grey-100);
+    color: var(--ui-grey-400);
+    cursor: not-allowed;
+  }
+
+  /* READ-ONLY IS NOT DISABLED, and the difference is load-bearing: a disabled field submits
+     NOTHING. A prefilled identity field rendered as `disabled` is how a sign-up reaches the
+     downstream system with no name on it. Read-only still submits; it just cannot be edited. */
+  &[readonly] {
+    background: var(--ui-grey-100);
+    color: var(--ui-ink-soft);
+  }
+
+  /* Invalid takes the brand's red on the border and on its focus ring, so the error is visible
+     both at rest and while the reader is fixing it. */
+  &[aria-invalid='true'] {
+    border-color: var(--ui-red);
+
+    @include soft-focus-ring($tone: var(--ui-red));
+  }
+}
+
+/// One line, ellipsised. `min-width: 0` is included because a flex child ignores the
+/// truncation without it — the most common reason this "does not work".
+@mixin truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Honour a reader who has asked for less motion. Wrap any non-essential animation.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// The dialog shell, shared by `Modal` and `ConfirmDialog`.
+///
+/// They are built on two different Radix primitives — Dialog and AlertDialog — so neither can
+/// render through the other, but they must not look like two different kinds of dialog either.
+/// CSS Modules' own `composes: … from` is the obvious tool and it does not work here: resolving
+/// it makes postcss re-parse the target file with the plain-CSS parser, which fails on the first
+/// `//` comment. So the shell is shared as mixins instead, which is also the house pattern.
+///
+/// The keyframe mixins must be included by any file using `dialog-backdrop` or `dialog-panel` —
+/// CSS Modules scopes `@keyframes` names per file, so an animation can only reference a keyframe
+/// its own stylesheet declares. They are split because `Drawer` shares the backdrop but slides its
+/// panel in from an edge, and shipping it two keyframes it never names would be dead CSS.
+@mixin dialog-backdrop-keyframes {
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes backdrop-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+@mixin dialog-panel-keyframes {
+  // An animated `transform` REPLACES the static one outright rather than adding to it, so the
+  // centring has to be restated in every frame — and it differs by breakpoint, which is why there
+  // are two of these rather than one. Getting this wrong makes the panel jump on open, visibly at
+  // desktop width and not at all on a phone.
+  //
+  // Phone: pinned by `top`, centred on X only, rising from slightly below.
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(var(--ui-s-3));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  // From `sm`: centred on both axes, so every frame carries the -50%/-50% pair.
+  @keyframes panel-in-centered {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + var(--ui-s-3)));
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/// Both sets, for a centred dialog that uses the whole shell.
+@mixin dialog-keyframes {
+  @include dialog-backdrop-keyframes;
+  @include dialog-panel-keyframes;
+}
+
+@mixin dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ui-z-scrim);
+  background: var(--ui-scrim);
+
+  /* The brand both darkens and blurs what is behind the dialog (U07: black at 60%, blur 16px), which
+     is what stops a busy page reading through the scrim and competing with the panel. */
+  backdrop-filter: blur(16px);
+  animation: backdrop-in var(--ui-dur-fast) var(--ui-ease-enter);
+
+  &[data-state='closed'] {
+    animation: backdrop-out var(--ui-dur-fast) var(--ui-ease);
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+/// Radix portals the overlay and the panel as SIBLINGS, not as parent and child, so the panel
+/// positions itself rather than being centred by the backdrop's flexbox. Pinned near the top on a
+/// phone, where a vertically-centred dialog fights the keyboard, and centred from `sm` up.
+@mixin dialog-panel {
+  position: fixed;
+  z-index: var(--ui-z-panel);
+  top: var(--ui-s-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 2 * var(--ui-s-6));
+
+  /* 440px, the brand's own. A dialog is one decision; wider than this and it starts to be a page. */
+  max-width: 440px;
+  max-height: calc(100vh - 2 * var(--ui-s-4));
+  background: var(--ui-surface);
+  border-radius: var(--ui-r-xl);
+  overflow: hidden;
+  box-shadow: var(--ui-shadow-lg);
+  animation: panel-in var(--ui-dur-mid) var(--ui-ease-enter);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[data-state='closed'] {
+    animation: backdrop-out var(--ui-dur-fast) var(--ui-ease);
+  }
+
+  @include from(sm) {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-height: calc(100vh - var(--ui-s-8));
+    animation-name: panel-in-centered;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+/// The brand's dialog head: no rule under it. The panel's own padding separates it from the body,
+/// and a border there competes with the footer's, which is the one that has work to do.
+@mixin dialog-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-s-4);
+  padding: var(--ui-s-6) var(--ui-s-6) 0;
+}
+
+/// Structure only. The dialog's title is the brand's `ds-h3`, and that now comes from
+/// `Typography type="h3"` — a mixin restating a size and a weight is a SECOND type implementation,
+/// and the two drifted: this said subhead-2 at medium where the catalogue says headline-3 at light.
+@mixin dialog-title {
+  margin: 0;
+  color: var(--ui-primary);
+}
+
+@mixin dialog-body {
+  flex: 1 1 auto;
+  padding: var(--ui-s-4) var(--ui-s-6) var(--ui-s-6);
+  overflow-y: auto;
+}
+
+/// The brand puts the actions on subtle with a hairline above them, which separates the decision from
+/// the thing being decided without needing a second rule at the top of the panel.
+@mixin dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ui-s-3);
+  padding: var(--ui-s-5) var(--ui-s-6);
+  background: var(--ui-subtle);
+  border-top: 1px solid var(--ui-line);
+}
+
+/// The brand's chip (`.ds-chip`): a pill on the pale grey, 14px Regular, primary when it is on.
+///
+/// One definition for every control drawn as a chip — `Tag`'s filter chip, and the `chips`
+/// appearance of `RadioGroup` and `CheckboxGroup`. `$on` is the selector that marks the chosen
+/// state, because each control reports it its own way (`[aria-pressed='true']` on a toggle button,
+/// `[data-state='checked']` on a Radix radio or checkbox).
+///
+/// The chosen chip keeps its primary under the cursor. A chosen state that goes grey on hover, with
+/// its white text still on it, is unreadable.
+@mixin chip($on) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-s-2);
+  font: inherit;
+  font-size: var(--ui-t-body-3);
+  font-weight: var(--ui-fw-regular);
+  letter-spacing: var(--ui-t-body-3-ls);
+  padding: 6px 14px;
+  border-radius: var(--ui-r-full);
+  background: var(--ui-grey-100);
+  color: var(--ui-primary);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--ui-dur-link) var(--ui-ease),
+    color var(--ui-dur-link) var(--ui-ease);
+
+  &:is(button):not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:is(button):hover:not(:disabled) {
+    background: var(--ui-grey-200);
+  }
+
+  &#{$on},
+  &#{$on}:hover:not(:disabled) {
+    background: var(--ui-primary);
+    color: var(--ui-white);
+  }
+
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+/// The "not sure" chip: an answer that is a to-do rather than a value. Dashed and transparent until
+/// chosen, then a pale orange with orange ink — marked out from the real answers beside it, but not
+/// alarming. The ink is `--ui-warn`, which passes AA on that fill at 14px.
+@mixin chip-unsure($on) {
+  background: transparent;
+  border: 1px dashed var(--ui-grey-400);
+
+  &:is(button):hover:not(:disabled) {
+    background: transparent;
+  }
+
+  &#{$on},
+  &#{$on}:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ui-orange) 12%, var(--ui-surface));
+    color: var(--ui-warn);
+    border: 1px solid var(--ui-orange);
+  }
+}
+
+/// A choice drawn as a card: an option with a title, a description and a tick, for a question
+/// whose answers each need a sentence of explanation. `$on` marks the chosen state.
+///
+/// The chosen card reads as chosen three ways at once — accent fill, a 2px primary edge (1px border plus
+/// a 1px inset shadow, so the box does not grow and the grid does not shift), and a filled tick —
+/// because a card's state has to survive being seen at a glance across a grid of them.
+@mixin choice-card($on) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--ui-s-3) var(--ui-s-4);
+  font: inherit;
+  text-align: left;
+  color: var(--ui-primary);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md);
+  cursor: pointer;
+  transition:
+    border-color var(--ui-dur-link) var(--ui-ease),
+    background-color var(--ui-dur-link) var(--ui-ease);
+
+  &:hover:not(:disabled) {
+    border-color: var(--ui-accent-700);
+  }
+
+  &#{$on} {
+    border-color: var(--ui-primary);
+    background: var(--ui-accent-100);
+    box-shadow: inset 0 0 0 1px var(--ui-primary);
+  }
+
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* The parts are marked with `data-part`, so a radio card and a checkbox card share one
+     definition. Order on the title row: title, then the optional pill, then the tick at the end. */
+  [data-part='head'] {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-s-2);
+    font-size: var(--ui-t-ui-15);
+    font-weight: var(--ui-fw-regular);
+    line-height: 1.3;
+  }
+
+  [data-part='title'] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  [data-part='recommended'] {
+    flex: none;
+    padding: 2px var(--ui-s-2);
+    border-radius: var(--ui-r-full);
+    background: var(--ui-soft-blue);
+    color: var(--ui-accent-800);
+    font-size: var(--ui-t-ui-11);
+    font-weight: var(--ui-fw-medium);
+    line-height: 1.4;
+  }
+
+  [data-part='tick'] {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--ui-line);
+    color: var(--ui-white);
+  }
+
+  &#{$on} [data-part='tick'] {
+    background: var(--ui-primary);
+    border-color: var(--ui-primary);
+  }
+
+  [data-part='hint'] {
+    font-size: var(--ui-t-caption);
+    line-height: 1.4;
+    color: var(--ui-ink-soft);
+  }
+}
+
+/// The brand's group of choices (`.u05-fieldset`): a borderless fieldset whose legend, hint, choices
+/// and error stack 12px apart, with the legend 2px tighter to what follows. Parts are marked with
+/// `data-part`, so `RadioGroup` and `CheckboxGroup` share one definition.
+@mixin choice-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $fieldGap;
+
+  /* The legend's own margin is the only space under it. A fieldset's rendered legend is not one
+     of its flex items — browsers lay it out apart from the content box — so the `gap` above never
+     reaches it. At 2px it sat on its options while a `Field`'s label sat 6px above its input. */
+  [data-part='legend'] {
+    @include field-label;
+
+    padding: 0;
+    margin-bottom: $fieldGap;
+  }
+
+  /* `.u05-help`: 12px grey-400. The group's own hint and error only: a card's hint sits inside the
+     fieldset too, and grey-400 on a selected card's accent-100 is 4.0:1, under AA. */
+  > [data-part='hint'] {
+    margin: 0;
+    font-size: var(--ui-t-caption);
+    line-height: 1.45;
+    color: var(--ui-grey-400);
+    max-width: 60ch;
+  }
+
+  /* `.u05-err`: 12px red with the 12px alert icon, 4px apart. */
+  > [data-part='error'] {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-s-1);
+    font-size: var(--ui-t-caption);
+    line-height: 1.45;
+    color: var(--ui-red);
+  }
+}

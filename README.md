@@ -52,13 +52,13 @@ The site runs at `http://localhost:5173` by default.
 ├── src/
 │   ├── app/                    # App shell — main.tsx, router.tsx, global CSS
 │   ├── content/                # Data layer — profile, skills, experience, site config
-│   ├── features/               # Page components (Home, About, Experience, Capabilities, Lab, Contact)
+│   ├── features/               # Page components (Home, About, Contact)
 │   ├── hooks/                  # Custom hooks (reveal animations, reduced-motion, meta)
 │   ├── layout/                 # Layout components (header, footer, nav, breadcrumbs, SEO)
 │   ├── lib/                    # Utilities (cn, meta, breadcrumbs, links)
 │   ├── test/                   # Test setup and smoke tests
 │   ├── types/                  # TypeScript type definitions
-│   └── ui/                     # Reusable UI primitives (button, tag, skeleton, icons)
+│   └── ui/                     # Reusable UI primitives (button, tag, skeleton, icons, error-boundary)
 └── assets/                     # Source images (optimized via scripts/)
 ```
 
@@ -67,11 +67,11 @@ The site runs at `http://localhost:5173` by default.
 | Route | Description |
 |---|---|
 | `/` | Home |
-| `/about` | About me |
-| `/experience` | Work experience |
-| `/capabilities` | Skills |
-| `/lab` | Lab / experiments |
+| `/about` | About me (experience, capabilities, lab content folded in) |
 | `/contact` | Contact info |
+| `/experience` | Redirects to `/about` |
+| `/capabilities` | Redirects to `/about` |
+| `/lab` | Redirects to `/about` |
 
 
 ## License

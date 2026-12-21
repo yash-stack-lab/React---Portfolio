@@ -1,13 +1,31 @@
-import { ArrowUpRight } from "lucide-react";
+import type { FormEvent } from "react";
 
-import { PageShell } from "@/layout/page-shell";
-import { SectionHeading } from "@/ui/section-heading";
+import { Button } from "@/ui/button";
+import { Container } from "@/ui/container";
+import { Input } from "@/ui/input";
+import { Section } from "@/ui/section";
+import { SectionHeader } from "@/ui/section-header";
 import { Seo } from "@/layout/seo";
-import { externalLinkProps } from "@/lib/links";
-import { profile } from "@/content/profile";
-import { site, socials } from "@/content/site";
+import { Textarea } from "@/ui/textarea";
+import { Reveal } from "@/ui/reveal";
+import { useContent } from "@/content/contentStore";
 
 export default function ContactPage() {
+  const { content } = useContent();
+  const { site } = content;
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name || "website visitor"}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+  }
+
   return (
     <>
       <Seo
@@ -15,48 +33,115 @@ export default function ContactPage() {
         description="Open to collaborations and interesting problems."
         path="/contact"
       />
-      <PageShell>
-        <section className="space-y-12 pb-20 pt-8 sm:pb-28 sm:pt-10">
-          <SectionHeading
-            as="h1"
-            eyebrow="Contact / 04"
-            title="Get in touch"
-            description="Open to collaborations and interesting problems."
-          />
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-block font-display text-display-m text-accent underline decoration-accent/40 underline-offset-4 transition-colors ease-blueprint hover:decoration-accent"
-          >
-            {site.email}
-          </a>
-          <div className="space-y-3">
-            <p className="eyebrow text-accent">Socials</p>
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.url}
-                {...externalLinkProps()}
-                className="group inline-flex items-center gap-3"
-              >
-                <span className="text-body text-ink-900 transition-colors ease-blueprint group-hover:text-accent">
-                  {s.label}
-                </span>
-                <span className="font-mono text-caption text-ink-500">
-                  {s.url}
-                </span>
-                <ArrowUpRight
-                  size={14}
-                  className="text-ink-500 transition-colors ease-blueprint group-hover:text-accent"
+
+      <Section surface="white">
+        <Container>
+          <Reveal>
+            <div
+              style={{
+                paddingTop: "clamp(1.5rem, 4vw, 3.5rem)",
+                display: "grid",
+                gap: "clamp(2rem, 4vw, 3.5rem)",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+                alignItems: "start",
+              }}
+            >
+              <div style={{ maxWidth: "40rem" }}>
+                <p className="meta-label" style={{ margin: 0, color: "var(--ui-link)" }}>Contact</p>
+                <h1
+                  style={{
+                    margin: "var(--ui-s-4) 0 0",
+                    fontFamily: "var(--ui-font-display)",
+                    fontSize: "var(--ui-t-display-2)",
+                    lineHeight: "var(--ui-t-display-2-lh)",
+                    letterSpacing: "-0.015em",
+                    color: "var(--ui-ink)",
+                  }}
+                >
+                  Get in touch
+                </h1>
+                <p
+                  style={{
+                    margin: "var(--ui-s-4) 0 0",
+                    maxWidth: "34rem",
+                    fontSize: "var(--ui-t-body-1)",
+                    lineHeight: "var(--ui-t-body-1-lh)",
+                    color: "var(--ui-ink-2)",
+                  }}
+                >
+                  Open to collaborations, roles, and interesting problems. A short message is enough.
+                </p>
+              </div>
+
+              <div style={{ borderTop: "1px solid var(--ui-line)", paddingTop: "var(--ui-s-4)", display: "grid", gap: "var(--ui-s-4)" }}>
+                <div>
+                  <p className="meta-label" style={{ margin: 0, color: "var(--ui-ink-3)" }}>Email</p>
+                  <a
+                    href={`mailto:${site.email}`}
+                    style={{
+                      marginTop: "var(--ui-sp-2)",
+                      display: "inline-block",
+                      fontSize: "var(--ui-t-body-1)",
+                      color: "var(--ui-link)",
+                      textDecoration: "underline",
+                      textUnderlineOffset: "4px",
+                      wordBreak: "break-word",
+                    }}
+                  >
+                    {site.email}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section surface="subtle">
+        <Container>
+          <Reveal>
+            <div style={{ display: "grid", gap: "var(--ui-s-8)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", alignItems: "start" }}>
+              <div style={{ maxWidth: "30rem" }}>
+                <SectionHeader
+                  eyebrow="Message"
+                  title="Send a note"
+                  sub="I'll get back to you by email."
+                  titleAs="h2"
+                  align="start"
                 />
-              </a>
-            ))}
-          </div>
-          <div className="space-y-2 border-t border-ink-100 pt-8">
-            <p className="eyebrow text-accent">Location</p>
-            <p className="text-body text-ink-900">{profile.location}</p>
-          </div>
-        </section>
-      </PageShell>
+              </div>
+
+              <form
+                onSubmit={handleSubmit}
+                style={{ display: "grid", gap: "var(--ui-s-5)", maxWidth: "40rem", width: "100%" }}
+              >
+                <div style={{ display: "grid", gap: "var(--ui-s-4)", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+                  <label style={{ display: "grid", gap: 8 }}>
+                    <span className="meta-label" style={{ color: "var(--ui-ink-3)" }}>Name</span>
+                    <Input id="name" name="name" autoComplete="name" required placeholder="Your name" />
+                  </label>
+                  <label style={{ display: "grid", gap: 8 }}>
+                    <span className="meta-label" style={{ color: "var(--ui-ink-3)" }}>Email</span>
+                    <Input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+                  </label>
+                </div>
+                <label style={{ display: "grid", gap: 8 }}>
+                  <span className="meta-label" style={{ color: "var(--ui-ink-3)" }}>Message</span>
+                  <Textarea id="message" name="message" rows={6} required placeholder="What are you working on?" />
+                </label>
+                <div style={{ display: "grid", gap: "var(--ui-sp-3)", justifyItems: "start" }}>
+                  <Button type="submit" variant="solid" size="lg">
+                    Send message
+                  </Button>
+                  <p style={{ margin: 0, fontSize: "var(--ui-t-caption)", color: "var(--ui-ink-3)" }}>
+                    This opens your email app with the message prefilled.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
     </>
   );
 }

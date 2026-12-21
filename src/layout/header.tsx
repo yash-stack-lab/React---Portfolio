@@ -1,43 +1,77 @@
-import { useCallback, useRef, useState } from "react";
-import { NavLink } from "react-router";
-import { Menu } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { NavLink } from 'react-router';
+import { Menu, Moon, Sun } from 'lucide-react';
 
-import { MobileNav, Nav } from "@/layout/nav";
+import { IconButton } from '@/ui/icon-button';
+import { MobileNav, Nav } from '@/layout/nav';
+import styles from './header.module.scss';
+
+type Theme = 'light' | 'dark';
+
+function getInitialTheme(): Theme {
+  if (typeof document === 'undefined') return 'light';
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === 'dark' || explicit === 'light') return explicit;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const hasUserThemeChoice = useRef(false);
   const close = useCallback(() => setOpen(false), []);
   const dismiss = useCallback(() => {
     setOpen(false);
     triggerRef.current?.focus();
   }, []);
 
-  // MobileNav must NOT be nested in <header>: `backdrop-filter` (from
-  // backdrop-blur) creates a containing block for fixed descendants, which
-  // would shrink its inset-0 box to the 64px header instead of the viewport.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    if (!hasUserThemeChoice.current) return;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // ignore storage failures
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    hasUserThemeChoice.current = true;
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-300 bg-paper-50/90 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-[75rem] items-center justify-between px-5 sm:px-10">
-          <NavLink
-            to="/"
-            className="font-display text-title text-ink-900 transition-colors ease-blueprint hover:text-ink-700"
-          >
+      <header className={styles.header}>
+        <div className={styles.inner}>
+          <NavLink to="/" className={styles.brand ?? ''} aria-label="Yash Kashti home">
             YK
           </NavLink>
-          <Nav />
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-900 transition-colors ease-blueprint hover:bg-ink-100 md:hidden"
-          >
-            <Menu size={22} aria-hidden="true" />
-          </button>
+          <div className={styles.actions}>
+            <Nav />
+            <IconButton
+              label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              variant="bare"
+              size="sm"
+              onClick={toggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </IconButton>
+            <div className={styles.menu}>
+              <IconButton
+                ref={triggerRef}
+                label="Open menu"
+                variant="bare"
+                size="sm"
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                onClick={() => setOpen(true)}
+              >
+                <Menu size={20} aria-hidden="true" />
+              </IconButton>
+            </div>
+          </div>
         </div>
       </header>
       <MobileNav open={open} onClose={close} onDismiss={dismiss} />

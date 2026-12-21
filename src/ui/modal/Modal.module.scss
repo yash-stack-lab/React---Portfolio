@@ -1,0 +1,37 @@
+@use '../../styles/mixins' as m;
+
+/* The shell lives in the dialog mixins, shared with `ConfirmDialog` — see `_mixins.scss` for why
+   it is mixins rather than CSS Modules' own `composes`. */
+@include m.dialog-keyframes;
+
+.backdrop {
+  @include m.dialog-backdrop;
+}
+
+.panel {
+  @include m.dialog-panel;
+}
+
+.s {
+  max-width: 360px;
+}
+
+.l {
+  max-width: 640px;
+}
+
+.header {
+  @include m.dialog-header;
+}
+
+.title {
+  @include m.dialog-title;
+}
+
+.body {
+  @include m.dialog-body;
+}
+
+.actions {
+  @include m.dialog-actions;
+}

@@ -1,0 +1,64 @@
+/*
+ * The breadcrumb trail.
+ *
+ * THE SEPARATOR IS DRAWN, NOT AN ICON: a 6px square with two borders, rotated 45°, as a chevron. It is a `::before` on every crumb but the first, so the marks cannot get
+ * out of step with the items — there is exactly one per gap by construction.
+ */
+
+.root {
+  color: var(--ui-primary);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+
+  & + &::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid var(--ui-grey-400);
+    border-right: 1.5px solid var(--ui-grey-400);
+    transform: rotate(45deg);
+    margin: 0 10px;
+    flex-shrink: 0;
+  }
+}
+
+.link {
+  /* A 24px-tall hit area (WCAG 2.2 target size), whatever the font's own line height. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: var(--ui-t-body-3);
+  color: var(--ui-accent-800);
+  text-decoration: none;
+  transition: color var(--ui-dur-link) var(--ui-ease);
+
+  &:hover {
+    color: var(--ui-accent-900);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-accent-800);
+    outline-offset: 2px;
+    border-radius: var(--ui-r-sm);
+  }
+}
+
+/* The page you are on is primary and not a link — it is where you already are. */
+.current {
+  font-size: var(--ui-t-body-3);
+  color: var(--ui-primary);
+}

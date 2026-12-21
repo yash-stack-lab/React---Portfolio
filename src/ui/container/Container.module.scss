@@ -1,0 +1,27 @@
+/*
+ * THE BRAND'S CONTAINER, from `.ds-container`: a max width, centred, with a fixed inline inset.
+ * Three declarations, used by 74 of the 89 modules — and the inset is what stops text running to
+ * the edge of a phone, so it is not optional decoration.
+ */
+
+.root {
+  max-width: var(--ui-page-max);
+  margin-inline: auto;
+  padding-inline: var(--ui-page-inset);
+}
+
+/*
+ * A NARROWER MEASURE for reading.
+ *
+ * The catalogue's editorial and application modules keep overriding the container inline
+ * (`style="max-width:760px"` in U11, and similar in the E-series) because 1440px of running text is
+ * unreadable — the eye loses the line. Naming the two cases the brand actually uses beats every
+ * caller writing a magic number.
+ */
+.reading {
+  max-width: 760px;
+}
+
+.prose {
+  max-width: 640px;
+}

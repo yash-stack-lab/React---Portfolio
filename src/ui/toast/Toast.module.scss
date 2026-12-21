@@ -1,0 +1,220 @@
+@use '../../styles/mixins' as m;
+
+.viewport {
+  position: fixed;
+  z-index: var(--ui-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-s-2);
+  width: min(380px, calc(100vw - 2 * var(--ui-s-3)));
+  margin: 0;
+  padding: var(--ui-s-3);
+  list-style: none;
+  outline: none;
+}
+
+.topRight {
+  top: 0;
+  right: 0;
+}
+
+.topCenter {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bottomRight {
+  right: 0;
+  bottom: 0;
+}
+
+.bottomCenter {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast {
+  /* One tone per toast, read by the icon disc and the progress bar alike. */
+  --ui-toast-tone: var(--ui-accent-800);
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-s-3);
+  padding: var(--ui-s-4);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-md);
+  font-family: var(--ui-font);
+
+  &[data-state='open'] {
+    animation: toast-in var(--ui-dur-mid) var(--ui-ease-enter);
+  }
+
+  &[data-state='closed'] {
+    animation: toast-out var(--ui-dur-fast) var(--ui-ease);
+  }
+
+  /* Radix reports the live swipe offset as a custom property; without it the toast snaps back to
+     centre under the pointer instead of following it. */
+  &[data-swipe='move'] {
+    transform: translateX(var(--radix-toast-swipe-move-x));
+  }
+
+  &[data-swipe='cancel'] {
+    transform: translateX(0);
+    transition: transform var(--ui-dur-fast) var(--ui-ease);
+  }
+
+  &[data-swipe='end'] {
+    animation: toast-out var(--ui-dur-fast) var(--ui-ease);
+  }
+
+  @include m.reduced-motion {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The tone is the icon disc and the progress rule, never colour alone: every toast also carries an
+   icon and words. */
+.neutral {
+  --ui-toast-tone: var(--ui-accent-800);
+}
+
+.positive {
+  --ui-toast-tone: var(--ui-green);
+}
+
+.warning {
+  --ui-toast-tone: var(--ui-orange);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-s-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ui-t-body-3);
+  font-weight: var(--ui-fw-medium);
+  color: var(--ui-primary);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--ui-t-caption);
+  line-height: 1.45;
+  color: var(--ui-ink-soft);
+}
+
+.action {
+  flex: none;
+  padding: var(--ui-s-1) var(--ui-s-2);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--ui-t-caption);
+  font-weight: var(--ui-fw-medium);
+  color: var(--ui-primary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ui-track);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.close {
+  @include m.touch-target;
+
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-ink-soft);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ui-primary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ui-s-3));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * THE BRAND MARKS TONE WITH THE ICON, not with an edge: a 22px disc at 14% of the tone, with the
+ * glyph in the tone itself. A coloured left border says the same thing more loudly, and a stack of
+ * three toasts then reads as a bar chart.
+ */
+.iconDisc {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--ui-r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ui-toast-tone) 14%, var(--ui-surface));
+  color: var(--ui-toast-tone);
+}
+
+/*
+ * HOW LONG IS LEFT, as a 2px rule shrinking along the foot of the toast.
+ *
+ * Its duration comes from the toast's own, passed as an inline custom property — a fixed animation
+ * length would tell a comforting lie on any toast that is not exactly that long. A toast with no
+ * duration renders no bar at all: there is nothing counting down.
+ */
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--ui-toast-tone);
+  transform-origin: left;
+  animation: toast-progress var(--ui-toast-duration) linear forwards;
+}
+
+@keyframes toast-progress {
+  to {
+    transform: scaleX(0);
+  }
+}
