@@ -1,9 +1,5 @@
-export interface LabExperiment {
-  title: string;
-  date: string;
-  status: "in-progress" | "published" | "abandoned";
-  note: string;
-  links?: readonly { label: string; url: string }[];
-}
+import type { LabExperiment } from "@/types";
+import { defaultContent } from "./defaultContent";
 
-export const experiments: LabExperiment[] = [];
+export type { LabExperiment };
+export const experiments = defaultContent.lab;

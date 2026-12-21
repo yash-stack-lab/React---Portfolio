@@ -6,26 +6,28 @@ import { Reveal } from "@/ui/reveal";
 import { Section } from "@/ui/section";
 import { Seo } from "@/layout/seo";
 import { absoluteUrl } from "@/lib/meta";
-import { profile } from "@/content/profile";
-import { socials } from "@/content/site";
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.fullName,
-  url: absoluteUrl("/"),
-  image: absoluteUrl("/og-image.png"),
-  description: profile.tagline,
-  jobTitle: profile.roles[0],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: profile.location,
-  },
-  email: `mailto:${profile.email}`,
-  sameAs: socials.map((s) => s.url),
-};
+import { useContent } from "@/content/contentStore";
 
 export default function HomePage() {
+  const { content } = useContent();
+  const { profile, socials } = content;
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.fullName,
+    url: absoluteUrl("/"),
+    image: absoluteUrl("/og-image.png"),
+    description: profile.tagline,
+    jobTitle: profile.roles[0],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.location,
+    },
+    email: `mailto:${profile.email}`,
+    sameAs: socials.map((s) => s.url),
+  };
+
   return (
     <>
       <Seo description={profile.tagline} path="/" jsonLd={[personJsonLd]} />
@@ -45,7 +47,7 @@ export default function HomePage() {
             >
               <div style={{ maxWidth: "48rem" }}>
                 <p className="meta-label" style={{ color: "var(--ui-link)", margin: 0 }}>
-                  {profile.roles.join(" · ")}
+                  {profile.roles.join(" / ")}
                 </p>
                 <h1
                   style={{
@@ -187,4 +189,3 @@ export default function HomePage() {
     </>
   );
 }
-

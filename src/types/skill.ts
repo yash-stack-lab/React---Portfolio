@@ -12,6 +12,8 @@ export type SkillGroup = KnownOrString<'language' | 'frontend' | 'backend' | 'da
  * grouped chips; see design-system §10).
  */
 export interface Skill {
+  /** Stable React/list key — generated when the item is created. */
+  id: string;
   /** Skill name, verbatim (e.g. "HTML"). */
   name: string;
   /** Grouping for capabilities presentation. */

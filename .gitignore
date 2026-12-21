@@ -24,3 +24,6 @@ playwright-report/
 docs/
 CLEANUP_PLAN.md
 REBUILD_PLAN.md
+
+.vercel
+.env*

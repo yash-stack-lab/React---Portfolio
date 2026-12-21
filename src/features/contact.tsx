@@ -8,9 +8,12 @@ import { SectionHeader } from "@/ui/section-header";
 import { Seo } from "@/layout/seo";
 import { Textarea } from "@/ui/textarea";
 import { Reveal } from "@/ui/reveal";
-import { site } from "@/content/site";
+import { useContent } from "@/content/contentStore";
 
 export default function ContactPage() {
+  const { content } = useContent();
+  const { site } = content;
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -102,7 +105,7 @@ export default function ContactPage() {
                 <SectionHeader
                   eyebrow="Message"
                   title="Send a note"
-                  sub="I’ll get back to you by email."
+                  sub="I'll get back to you by email."
                   titleAs="h2"
                   align="start"
                 />

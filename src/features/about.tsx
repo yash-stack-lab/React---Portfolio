@@ -5,10 +5,7 @@ import { Section } from "@/ui/section";
 import { SectionHeader } from "@/ui/section-header";
 import { Tag } from "@/ui/tag";
 import { Seo } from "@/layout/seo";
-import { certifications } from "@/content/certifications";
-import { experiences } from "@/content/experience";
-import { profile } from "@/content/profile";
-import { skills } from "@/content/skills";
+import { useContent } from "@/content/contentStore";
 
 const groupLabels: Record<string, string> = {
   language: "Languages & fundamentals",
@@ -21,6 +18,8 @@ const groupLabels: Record<string, string> = {
 const groupOrder = ["language", "frontend", "backend", "database", "tool", "ai"];
 
 export default function AboutPage() {
+  const { content } = useContent();
+  const { profile, skills, experiences, certifications } = content;
   const work = experiences.filter((e) => e.kind === "work");
   const education = experiences.filter((e) => e.kind === "education");
   const grouped = groupOrder
@@ -166,7 +165,7 @@ export default function AboutPage() {
                   <div style={{ marginTop: "var(--ui-s-4)", display: "grid", gap: "var(--ui-s-4)" }}>
                     {work.map((entry) => (
                       <TimelineRow
-                        key={`${entry.role}-${entry.period}`}
+                        key={`${entry.role}-${entry.period ?? ""}`}
                         period={entry.period}
                         title={entry.role}
                         subtitle={entry.organization}
@@ -182,7 +181,7 @@ export default function AboutPage() {
                 <div style={{ marginTop: "var(--ui-s-4)", display: "grid", gap: "var(--ui-s-4)" }}>
                   {education.map((entry) => (
                     <TimelineRow
-                      key={entry.period}
+                      key={`${entry.degree}-${entry.period ?? ""}`}
                       period={entry.period}
                       title={entry.degree}
                       subtitle={entry.institution}

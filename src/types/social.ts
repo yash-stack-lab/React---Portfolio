@@ -9,6 +9,8 @@ export type SocialPlatform = KnownOrString<'github' | 'linkedin' | 'instagram'>;
  * an audit finding to fix).
  */
 export interface SocialLink {
+  /** Stable React/list key — generated when the item is created. */
+  id: string;
   /** Platform key — drives the icon. */
   platform: SocialPlatform;
   /** Profile URL, verbatim. */

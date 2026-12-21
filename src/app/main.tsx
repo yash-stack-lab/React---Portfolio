@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import "./index.css";
 import { router } from "./router";
+import { ContentProvider } from "@/content/contentStore";
 
 const redirect = sessionStorage.getItem("yk:redirect");
 if (redirect) {
@@ -20,6 +21,8 @@ createRoot(rootEl).render(
   <StrictMode>
     <Analytics />
     <SpeedInsights />
-    <RouterProvider router={router} />
+    <ContentProvider>
+      <RouterProvider router={router} />
+    </ContentProvider>
   </StrictMode>,
 );

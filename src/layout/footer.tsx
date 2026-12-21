@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { NAV_ITEMS } from '@/layout/nav-items';
 import { Container } from '@/ui/container';
 import { externalLinkProps } from '@/lib/links';
-import { site, socials } from '@/content/site';
+import { useContent } from '@/content/contentStore';
 
 const footerLinkStyle: CSSProperties = {
   display: 'inline-flex',
@@ -18,6 +18,9 @@ const footerLinkStyle: CSSProperties = {
 };
 
 export function Footer() {
+  const { content } = useContent();
+  const { site, socials } = content;
+
   return (
     <footer className="site-footer">
       <Container>

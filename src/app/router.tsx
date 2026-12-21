@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
         path: "contact",
         element: lazyPage(() => import("@/features/contact")),
       },
+      { path: "config", element: lazyPage(() => import("@/features/config")) },
       { path: "experience", element: <Navigate to="/about" replace /> },
       { path: "capabilities", element: <Navigate to="/about" replace /> },
       { path: "lab", element: <Navigate to="/about" replace /> },

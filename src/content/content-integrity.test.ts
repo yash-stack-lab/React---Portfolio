@@ -47,7 +47,7 @@ describe("site + socials", () => {
   it("gives every social a label and HTTPS url", () => {
     expect(socials.length).toBeGreaterThan(0);
     for (const s of socials) {
-      expect(s.label.trim()).not.toBe("");
+      expect((s.label ?? "").trim()).not.toBe("");
       expect(s.url).toMatch(/^https:\/\//);
     }
   });
