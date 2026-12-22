@@ -75,7 +75,7 @@ export default async function handler(req: Req, res: Res) {
         return res.status(400).json({ error: "Invalid content shape" });
       }
       await put(BLOB_PATH, JSON.stringify(body, null, 2), {
-        access: "public",
+        access: "private",
         addRandomSuffix: false,
         allowOverwrite: true,
         contentType: "application/json; charset=utf-8",
