@@ -1,4 +1,4 @@
-import { list, put } from "@vercel/blob";
+import { list, put, get } from "@vercel/blob";
 import { isAuthed, readJsonBody, verifyCsrf } from "./_lib/auth.js";
 
 type Req = {
@@ -40,11 +40,19 @@ export default async function handler(req: Req, res: Res) {
       if (!match) {
         return res.status(404).json({ error: "No remote content yet" });
       }
-      const response = await fetch(match.url, { cache: "no-store" });
-      if (!response.ok) {
-        return res.status(502).json({ error: "Failed to read content blob" });
+      const signed = await get(BLOB_PATH, { access: "private" });
+      if (!signed || signed.statusCode !== 200 || !signed.stream) {
+        return res.status(404).json({ error: "No remote content yet" });
       }
-      const data = await response.json();
+      const chunks: Uint8Array[] = [];
+      const reader = signed.stream.getReader();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) chunks.push(value);
+      }
+      const raw = Buffer.concat(chunks.map((c) => Buffer.from(c))).toString("utf8");
+      const data = JSON.parse(raw);
       res.setHeader("Cache-Control", "no-store");
       return res.status(200).json(data);
     } catch (err) {
