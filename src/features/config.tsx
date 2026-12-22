@@ -40,6 +40,13 @@ async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 
+function getCookie(name: string): string {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match(new RegExp(`(^|;\\s*)${name}=([^;]*)`));
+  const value = match?.[2];
+  return value ? decodeURIComponent(value) : "";
+}
+
 /* -------------------------------------------------------------
    Shared field primitives
    ------------------------------------------------------------- */
@@ -605,6 +612,7 @@ export default function ConfigPage() {
   const { content, refresh, parseErrors } = useContent();
   const [auth, setAuth] = useState<AuthState>("loading");
   const [password, setPassword] = useState("");
+  const [csrfToken, setCsrfToken] = useState<string>("");
   const [draft, setDraft] = useState<PortfolioContent>(() => clone(content));
   const [status, setStatus] = useState<string>("");
   const [busy, setBusy] = useState(false);
@@ -641,6 +649,9 @@ export default function ConfigPage() {
       try {
         const me = await apiJson<{ authenticated: boolean }>("/api/me");
         setAuth(me.authenticated ? "authed" : "anon");
+        // Restore CSRF token from cookie for state-changing requests.
+        const token = getCookie("yk_csrf");
+        if (token) setCsrfToken(token);
       } catch {
         setAuth("anon");
       }
@@ -655,6 +666,9 @@ export default function ConfigPage() {
       await apiJson("/api/login", { method: "POST", body: JSON.stringify({ password }) });
       setPassword("");
       setAuth("authed");
+      // The login endpoint sets the yk_csrf cookie (no HttpOnly) — read it for subsequent requests.
+      const token = getCookie("yk_csrf");
+      if (token) setCsrfToken(token);
       setStatus("Logged in.");
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Login failed");
@@ -666,7 +680,12 @@ export default function ConfigPage() {
   async function handleLogout() {
     setBusy(true);
     try {
-      await apiJson("/api/logout", { method: "POST", body: "{}" });
+      await apiJson("/api/logout", {
+        method: "POST",
+        body: "{}",
+        headers: { "X-XSRF-TOKEN": csrfToken },
+      });
+      setCsrfToken("");
       setAuth("anon");
       setStatus("Logged out.");
     } catch (err) {
@@ -680,7 +699,11 @@ export default function ConfigPage() {
     setBusy(true);
     setStatus("");
     try {
-      await apiJson("/api/content", { method: "PUT", body: JSON.stringify(draft) });
+      await apiJson("/api/content", {
+        method: "PUT",
+        body: JSON.stringify(draft),
+        headers: { "X-XSRF-TOKEN": csrfToken },
+      });
       await refresh();
       setStatus("Saved. Your live portfolio is updated.");
     } catch (err) {
