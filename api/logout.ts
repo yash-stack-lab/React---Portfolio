@@ -1,4 +1,4 @@
-import { clearSessionCookie, verifyCsrf, getCsrfToken } from "./_lib/auth.js";
+import { clearSessionCookie, verifyCsrf } from "./_lib/auth.js";
 
 type Req = { method?: string; headers: Record<string, string | string[] | undefined> };
 type Res = {

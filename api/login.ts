@@ -1,4 +1,4 @@
-import { createSessionToken, readJsonBody, sessionCookie, verifyPassword, checkLoginRateLimit, generateCsrfToken, csrfCookie, verifyCsrf } from "./_lib/auth.js";
+import { createSessionToken, readJsonBody, sessionCookie, verifyPassword, checkLoginRateLimit, generateCsrfToken, csrfCookie } from "./_lib/auth.js";
 
 type Req = {
   method?: string;
@@ -9,15 +9,24 @@ type Req = {
 type Res = {
   status: (code: number) => Res;
   json: (body: unknown) => unknown;
-  setHeader: (name: string, value: string) => void;
+  setHeader: (name: string, value: string | string[]) => void;
 };
 
 const CLIENT_IP_HEADER = "x-forwarded-for";
 
 function clientIp(req: Req): string {
   const fwd = req.headers[CLIENT_IP_HEADER];
-  if (typeof fwd === "string") return fwd.split(",")[0].trim() || "unknown";
-  if (Array.isArray(fwd)) return fwd[0]?.split(",")[0].trim() || "unknown";
+  if (typeof fwd === "string") {
+    const first = fwd.split(",")[0]?.trim();
+    return first || "unknown";
+  }
+  if (Array.isArray(fwd)) {
+    const first = fwd[0];
+    if (typeof first === "string") {
+      const trimmed = first.split(",")[0]?.trim();
+      return trimmed || "unknown";
+    }
+  }
   return "unknown";
 }
 

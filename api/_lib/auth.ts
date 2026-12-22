@@ -1,4 +1,4 @@
-import { SignJWT, jwtVerify, type JWTPayload } from "jose";
+import { SignJWT, jwtVerify } from "jose";
 import { timingSafeEqual } from "node:crypto";
 
 type StreamLike = {
@@ -49,10 +49,6 @@ export function validateAuthConfig(): void {
 
 /** Call once at module load to fail fast on misconfiguration. */
 validateAuthConfig();
-
-interface SessionPayload extends JWTPayload {
-  sub: "admin";
-}
 
 export async function createSessionToken(): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
@@ -143,11 +139,12 @@ export async function readJsonBody(
   }
   // Fallback: read stream with a size cap
   const streamReq = req as unknown as StreamLike;
-  if (typeof streamReq.on === "function") {
+  const on = streamReq.on;
+  if (typeof on === "function") {
     const chunks: Buffer[] = [];
     let total = 0;
     await new Promise<void>((resolve, reject) => {
-      streamReq.on("data", (c: unknown) => {
+      on("data", (c: unknown) => {
         const buf = Buffer.from(c as Uint8Array);
         total += buf.length;
         if (total > maxBytes) {
@@ -156,8 +153,8 @@ export async function readJsonBody(
         }
         chunks.push(buf);
       });
-      streamReq.on("end", () => resolve());
-      streamReq.on("error", reject);
+      on("end", () => resolve());
+      on("error", reject);
     });
     const raw = Buffer.concat(chunks).toString("utf8").trim();
     if (!raw) return undefined;
